@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: 10000 distributions: shuffled model labels, exact key mapping, invalid sums rejected
+ok 1 - 10000 distributions: shuffled model labels, exact key mapping, invalid sums rejected
+  ---
+  duration_ms: 81.988735
+  type: 'test'
+  ...
+# Subtest: malformed, unknown, duplicate labels and impossible probabilities rejected
+ok 2 - malformed, unknown, duplicate labels and impossible probabilities rejected
+  ---
+  duration_ms: 0.563436
+  type: 'test'
+  ...
+# Subtest: pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+ok 3 - pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+  ---
+  duration_ms: 31.676357
+  type: 'test'
+  ...
+# Subtest: 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+ok 4 - 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+  ---
+  duration_ms: 179.71779
+  type: 'test'
+  ...
+# Subtest: confirmed AI needs two spaced reports; UART never overwrites model, stale result cleared, 90% not confirmed
+ok 5 - confirmed AI needs two spaced reports; UART never overwrites model, stale result cleared, 90% not confirmed
+  ---
+  duration_ms: 2.127375
+  type: 'test'
+  ...
+# Subtest: offline and recovery once, null readings are not fabricated recovery
+ok 6 - offline and recovery once, null readings are not fabricated recovery
+  ---
+  duration_ms: 1.878011
+  type: 'test'
+  ...
+# Subtest: email quota, test cooldown and disabled mail
+ok 7 - email quota, test cooldown and disabled mail
+  ---
+  duration_ms: 3.157953
+  type: 'test'
+  ...
+# Subtest: Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+ok 8 - Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+  ---
+  duration_ms: 0.893402
+  type: 'test'
+  ...
+# Subtest: sensor validity boundaries
+ok 9 - sensor validity boundaries
+  ---
+  duration_ms: 0.371258
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 369.981521

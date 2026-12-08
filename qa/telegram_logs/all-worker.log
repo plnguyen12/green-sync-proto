@@ -1,0 +1,2989 @@
+TAP version 13
+# Subtest: health defaults safe, ready only when secrets+KV exist
+ok 1 - health defaults safe, ready only when secrets+KV exist
+  ---
+  duration_ms: 42.10356
+  type: 'test'
+  ...
+# Subtest: auth: wrong and missing tokens are rejected
+ok 2 - auth: wrong and missing tokens are rejected
+  ---
+  duration_ms: 2.317593
+  type: 'test'
+  ...
+# Subtest: telemetry accepted, served to app, and stale seq rejected
+ok 3 - telemetry accepted, served to app, and stale seq rejected
+  ---
+  duration_ms: 5.598899
+  type: 'test'
+  ...
+# Subtest: fail closed on illegal numeric readings and malformed telemetry
+ok 4 - fail closed on illegal numeric readings and malformed telemetry
+  ---
+  duration_ms: 2.26255
+  type: 'test'
+  ...
+# Subtest: deviceId is restricted and cross device access denied
+ok 5 - deviceId is restricted and cross device access denied
+  ---
+  duration_ms: 1.814145
+  type: 'test'
+  ...
+# Subtest: command validation rejects malformed channel, payload and injection
+ok 6 - command validation rejects malformed channel, payload and injection
+  ---
+  duration_ms: 0.927008
+  type: 'test'
+  ...
+# Subtest: commands queued and acknowledged, duplicate request id is idempotent
+ok 7 - commands queued and acknowledged, duplicate request id is idempotent
+  ---
+  duration_ms: 5.452869
+  type: 'test'
+  ...
+# Subtest: commands older than 12s are never delivered after loss of connection
+ok 8 - commands older than 12s are never delivered after loss of connection
+  ---
+  duration_ms: 0.866976
+  type: 'test'
+  ...
+# Subtest: request body limit and missing KV return errors
+ok 9 - request body limit and missing KV return errors
+  ---
+  duration_ms: 2.748763
+  type: 'test'
+  ...
+# Subtest: offline commands refused instead of queued for later activation
+ok 10 - offline commands refused instead of queued for later activation
+  ---
+  duration_ms: 2.695452
+  type: 'test'
+  ...
+# Subtest: simultaneous mode-switch command is delivered before actuator command
+ok 11 - simultaneous mode-switch command is delivered before actuator command
+  ---
+  duration_ms: 3.566716
+  type: 'test'
+  ...
+# Subtest: optional OhStem CO2 and lux telemetry is accepted, passed to site and can be null
+ok 12 - optional OhStem CO2 and lux telemetry is accepted, passed to site and can be null
+  ---
+  duration_ms: 2.0696
+  type: 'test'
+  ...
+# Subtest: reject unknown physical readings and CO2 error values without affecting base sensors
+ok 13 - reject unknown physical readings and CO2 error values without affecting base sensors
+  ---
+  duration_ms: 0.257318
+  type: 'test'
+  ...
+# Subtest: mode gate must precede actuator command even when issuedAt values differ
+ok 14 - mode gate must precede actuator command even when issuedAt values differ
+  ---
+  duration_ms: 0.587065
+  type: 'test'
+  ...
+# Subtest: GreenSync config normalizes HTTPS, session-only secret and topic map
+not ok 15 - GreenSync config normalizes HTTPS, session-only secret and topic map
+  ---
+  duration_ms: 2.352055
+  type: 'test'
+  location: '/mnt/data/greensync_telegram/GreenSync/worker/tests/frontend.test.mjs:13:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + ''
+    - 'greensync/farm-01/feeds'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'greensync/farm-01/feeds'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/greensync_telegram/GreenSync/worker/tests/frontend.test.mjs:17:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: HTTP facade translates telemetry to original V1-V9 topics
+ok 16 - HTTP facade translates telemetry to original V1-V9 topics
+  ---
+  duration_ms: 45.617311
+  type: 'test'
+  ...
+# Subtest: HTTP adapter never queues heartbeat as control command
+ok 17 - HTTP adapter never queues heartbeat as control command
+  ---
+  duration_ms: 3.046692
+  type: 'test'
+  ...
+# Subtest: device telemetry produced by firmware matches backend schema
+ok 18 - device telemetry produced by firmware matches backend schema
+  ---
+  duration_ms: 0.678422
+  type: 'test'
+  ...
+# Subtest: 10000 distributions, 2 to 100 exact labels, arbitrary order, Vietnamese and punctuation
+ok 19 - 10000 distributions, 2 to 100 exact labels, arbitrary order, Vietnamese and punctuation
+  ---
+  duration_ms: 1910.713425
+  type: 'test'
+  ...
+# Subtest: exact label, unknown, duplicate, incomplete, extra, invalid sums and preview rejected
+ok 20 - exact label, unknown, duplicate, incomplete, extra, invalid sums and preview rejected
+  ---
+  duration_ms: 1.100139
+  type: 'test'
+  ...
+# Subtest: default URL and strict URL allowlist, label limits, metadata type and size
+ok 21 - default URL and strict URL allowlist, label limits, metadata type and size
+  ---
+  duration_ms: 29.401135
+  type: 'test'
+  ...
+# Subtest: pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+ok 22 - pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+  ---
+  duration_ms: 11.843811
+  type: 'test'
+  ...
+# Subtest: 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+ok 23 - 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+  ---
+  duration_ms: 187.528714
+  type: 'test'
+  ...
+# Subtest: confirmed dynamic AI needs two spaced reports; old/UART results rejected, stale result hidden, exactly 90% not confirmed
+ok 24 - confirmed dynamic AI needs two spaced reports; old/UART results rejected, stale result hidden, exactly 90% not confirmed
+  ---
+  duration_ms: 5.815986
+  type: 'test'
+  ...
+# Subtest: model switching, 4->5->3 classes, same URL reload, preserves exact selected labels, rejects stale clients, failed update atomic, shared device state
+ok 25 - model switching, 4->5->3 classes, same URL reload, preserves exact selected labels, rejects stale clients, failed update atomic, shared device state
+  ---
+  duration_ms: 7.485883
+  type: 'test'
+  ...
+# Subtest: offline and recovery once, null readings are not fabricated recovery
+ok 26 - offline and recovery once, null readings are not fabricated recovery
+  ---
+  duration_ms: 1.860724
+  type: 'test'
+  ...
+# Subtest: email quota, test cooldown and disabled mail
+ok 27 - email quota, test cooldown and disabled mail
+  ---
+  duration_ms: 3.333034
+  type: 'test'
+  ...
+# Subtest: Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+ok 28 - Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+  ---
+  duration_ms: 0.964434
+  type: 'test'
+  ...
+# Subtest: sensor validity boundaries
+ok 29 - sensor validity boundaries
+  ---
+  duration_ms: 0.19253
+  type: 'test'
+  ...
+# Subtest: new arbitrary label only alerts after explicit opt-in; old config cannot send alerts
+ok 30 - new arbitrary label only alerts after explicit opt-in; old config cannot send alerts
+  ---
+  duration_ms: 3.411011
+  type: 'test'
+  ...
+# Subtest: disabled configuration, restricted routes, wrong pairing and webhook secret, no token or chat ID in public state
+ok 31 - disabled configuration, restricted routes, wrong pairing and webhook secret, no token or chat ID in public state
+  ---
+  duration_ms: 80.031287
+  type: 'test'
+  ...
+# Subtest: two clients, one-time links, concurrent webhook replay, no private data leak, correct chat, /stop unlinks all
+ok 32 - two clients, one-time links, concurrent webhook replay, no private data leak, correct chat, /stop unlinks all
+  ---
+  duration_ms: 703.727275
+  type: 'test'
+  ...
+# Subtest: expired/cancelled link, invalid private chat and commands, max link cap, pending cap, quota reset
+ok 33 - expired/cancelled link, invalid private chat and commands, max link cap, pending cap, quota reset
+  ---
+  duration_ms: 3.895802
+  type: 'test'
+  ...
+# Subtest: test messages only to linked client, independent of email/push, duplicate chat dedup, unsubscribe prevents delivery
+ok 34 - test messages only to linked client, independent of email/push, duplicate chat dedup, unsubscribe prevents delivery
+  ---
+  duration_ms: 14.270499
+  type: 'test'
+  ...
+# Subtest: weather, offline, recovery and dynamic AI alert reach Telegram; email test never sends Telegram
+ok 35 - weather, offline, recovery and dynamic AI alert reach Telegram; email test never sends Telegram
+  ---
+  duration_ms: 27.045164
+  type: 'test'
+  ...
+# Subtest: Telegram API errors are not successful and no redirects, arbitrary destinations, or token disclosure
+ok 36 - Telegram API errors are not successful and no redirects, arbitrary destinations, or token disclosure
+  ---
+  duration_ms: 0.859095
+  type: 'test'
+  ...
+# node:internal/modules/package_json_reader:256
+#   throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);
+#         ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find package '@block65/webcrypto-web-push' imported from /mnt/data/greensync_telegram/GreenSync/worker/src/index.js
+#     at Object.getPackageJSONURL (node:internal/modules/package_json_reader:256:9)
+#     at packageResolve (node:internal/modules/esm/resolve:768:81)
+#     at moduleResolve (node:internal/modules/esm/resolve:854:18)
+#     at defaultResolve (node:internal/modules/esm/resolve:984:11)
+#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:780:12)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:704:25)
+#     at ModuleLoader.resolve (node:internal/modules/esm/loader:687:38)
+#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:305:38)
+#     at ModuleJob._link (node:internal/modules/esm/module_job:137:49) {
+#   code: 'ERR_MODULE_NOT_FOUND'
+# }
+# Node.js v22.16.0
+# Subtest: worker/tests/weather-endpoints.test.mjs
+not ok 5 - worker/tests/weather-endpoints.test.mjs
+  ---
+  duration_ms: 52.494081
+  type: 'test'
+  location: '/mnt/data/greensync_telegram/GreenSync/worker/tests/weather-endpoints.test.mjs:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: builds Open-Meteo URL with stable Cà Mau coordinates and Vietnamese time
+ok 38 - builds Open-Meteo URL with stable Cà Mau coordinates and Vietnamese time
+  ---
+  duration_ms: 3.94081
+  type: 'test'
+  ...
+# Subtest: valid forecast returns real numeric values, never soil sensor data
+ok 39 - valid forecast returns real numeric values, never soil sensor data
+  ---
+  duration_ms: 2.478916
+  type: 'test'
+  ...
+# Subtest: detects rain, storm, heat, and strong wind without mutating input
+ok 40 - detects rain, storm, heat, and strong wind without mutating input
+  ---
+  duration_ms: 0.873466
+  type: 'test'
+  ...
+# Subtest: invalid hourly lengths, dates and coordinates rejected
+ok 41 - invalid hourly lengths, dates and coordinates rejected
+  ---
+  duration_ms: 0.693275
+  type: 'test'
+  ...
+# Subtest: out-of-range weather observations cannot be silently shown as valid
+ok 42 - out-of-range weather observations cannot be silently shown as valid
+  ---
+  duration_ms: 0.344919
+  type: 'test'
+  ...
+# Subtest: GET caches fresh forecast; avoids hitting Open-Meteo on each browser poll
+ok 43 - GET caches fresh forecast; avoids hitting Open-Meteo on each browser poll
+  ---
+  duration_ms: 1.27384
+  type: 'test'
+  ...
+# Subtest: Open-Meteo outage allows recent marked stale fallback, not fabricated fresh data
+ok 44 - Open-Meteo outage allows recent marked stale fallback, not fabricated fresh data
+  ---
+  duration_ms: 1.269012
+  type: 'test'
+  ...
+# Subtest: Cron deduplicates notifications to one per type per local day
+ok 45 - Cron deduplicates notifications to one per type per local day
+  ---
+  duration_ms: 2.658256
+  type: 'test'
+  ...
+# Subtest: Cron retries push when all attempted sends fail and does not claim success
+ok 46 - Cron retries push when all attempted sends fail and does not claim success
+  ---
+  duration_ms: 1.420641
+  type: 'test'
+  ...
+# Subtest: Cron never sends daily digest outside morning hours
+ok 47 - Cron never sends daily digest outside morning hours
+  ---
+  duration_ms: 1.140099
+  type: 'test'
+  ...
+# Subtest: No subscriptions or missing VAPID does not invent delivered pushes
+ok 48 - No subscriptions or missing VAPID does not invent delivered pushes
+  ---
+  duration_ms: 0.728868
+  type: 'test'
+  ...
+# Subtest: fixed UTC+7 local-date boundary is deterministic
+ok 49 - fixed UTC+7 local-date boundary is deterministic
+  ---
+  duration_ms: 0.169836
+  type: 'test'
+  ...
+# Subtest: site includes new CO2+lux indicators without spoofing soilTwo
+not ok 50 - site includes new CO2+lux indicators without spoofing soilTwo
+  ---
+  duration_ms: 20.168108
+  type: 'test'
+  location: '/mnt/data/greensync_telegram/GreenSync/worker/tests/yolouno-frontend.test.mjs:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(html.includes('Khu A: đầu dò A0'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/greensync_telegram/GreenSync/worker/tests/yolouno-frontend.test.mjs:11:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: canonical Cloudflare topics stay independent from old OhStem V1-V8 meanings
+not ok 51 - canonical Cloudflare topics stay independent from old OhStem V1-V8 meanings
+  ---
+  duration_ms: 1.798972
+  type: 'test'
+  location: '/mnt/data/greensync_telegram/GreenSync/worker/tests/yolouno-frontend.test.mjs:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /temperature: \{[^}]*channel: 'V1'/. Input:
+    
+    '(function (root, factory) {\n' +
+      "  'use strict';\n" +
+      '  const api = factory();\n' +
+      "  if (typeof module === 'object' && module.exports) module.exports = api;\n" +
+      '  else root.SmartFarmConfig = api;\n' +
+      "})(typeof globalThis !== 'undefined' ? globalThis : this, function () {\n" +
+      "  'use strict';\n" +
+      '\n' +
+      "  // Protocol defaults only. Runtime routing always resolves the user's bindings.\n" +
+      '  const REGISTRY = {\n' +
+      "    temperature: { label: 'Nhiệt độ', channel: 'V2', direction: 'rx', type: 'number', sensor: 'temperature' },\n" +
+      "    humidity: { label: 'Độ ẩm không khí', channel: 'V3', direction: 'rx', type: 'number', sensor: 'humidity' },\n" +
+      "    soilOne: { label: 'Độ ẩm đất A0', channel: 'V1', direction: 'rx', type: 'number', sensor: 'soilOne' },\n" +
+      "    lightLux: { label: 'Ánh sáng lux', channel: 'V4', direction: 'rx', type: 'number', sensor: 'lightLux' },\n" +
+      "    co2Ppm: { label: 'CO₂ ppm', channel: 'V9', direction: 'rx', type: 'number', sensor: 'co2Ppm' },\n" +
+      "    lightSensor: { label: 'Ánh sáng tương đối (%)', channel: 'V11', direction: 'rx', type: 'number', sensor: 'light' },\n" +
+      "    light: { label: 'Đèn · Relay 2', channel: 'V5', direction: 'both', type: 'device' },\n" +
+      "    pump: { label: 'Bơm · Relay 3', channel: 'V6', direction: 'both', type: 'device' },\n" +
+      "    fan: { label: 'Quạt · Relay 4', channel: 'V7', direction: 'both', type: 'device' },\n" +
+      "    ricePump: { label: 'Máy bơm thuốc · Relay 1', channel: 'V21', direction: 'both', type: 'device' },\n" +
+      "    mode: { label: 'Chế độ (0: tự động, 1: thủ công)', channel: 'V8', direction: 'both', type: 'mode' },\n" +
+      "    presence: { label: 'Kiểm tra kết nối / đồng bộ', channel: 'V10', direction: 'both', type: 'presence' },\n" +
+      "    lightOn: { label: 'Ngưỡng bật đèn', channel: 'V12', direction: 'both', type: 'threshold' },\n" +
+      "    lightOff: { label: 'Ngưỡng tắt đèn', channel: 'V13', direction: 'both', type: 'threshold' },\n" +
+      "    soilDry: { label: 'Ngưỡng đất khô', channel: 'V14', direction: 'both', type: 'threshold' },\n" +
+      "    pumpDuration: { label: 'Thời gian tưới', channel: 'V15', direction: 'both', type: 'threshold' },\n" +
+      "    fanOn: { label: 'Ngưỡng bật quạt', channel: 'V16', direction: 'both', type: 'threshold' },\n" +
+      "    fanOff: { label: 'Ngưỡng tắt quạt', channel: 'V17', direction: 'both', type: 'threshold' },\n" +
+      "    irrigation: { label: 'Gửi cấu hình tưới', channel: 'V18', direction: 'tx', type: 'json', feature: 'irrigation' },\n" +
+      "    irrigationStatus: { label: 'Trạng thái xác nhận YOLO UNO', channel: 'V19', direction: 'rx', type: 'json', feature: 'irrigation' },\n" +
+      "    clock: { label: 'Đồng bộ giờ UTC', channel: 'V20', direction: 'tx', type: 'number', feature: 'irrigation' },\n" +
+      '  };\n' +
+      '  const clone = (value) => JSON.parse(JSON.stringify(value));\n' +
+      "  const normalizeBase = (value) => String(value || '').trim().replace(/^\\/+|\\/+$/g, '');\n" +
+      '\n' +
+      '  function defaults() {\n' +
+      '    return {\n' +
+      "      version: 3, provider: 'ohstem', configured: false,\n" +
+      "      url: 'wss://mqtt.ohstem.vn:8084/mqtt', username: '', password: '', baseTopic: '',\n" +
+      '      features: { heartbeat: true, sync: true, irrigation: true },\n' +
+      '      bindings: Object.fromEntries(Object.entries(REGISTRY).map(([key, meta]) => [key, {\n' +
+      "        kind: 'channel', value: meta.channel, aliases: [],\n" +
+      "        ...(meta.type === 'device' ? { on: '1', off: '0' } : {}),\n" +
+      '      }])),\n' +
+      '    };\n' +
+      '  }\n' +
+      '\n' +
+      '  // Fixed GS1 profile: never silently import old conflicting mappings.\n' +
+      '  function normalize(config) {\n' +
+      '    const result = defaults();\n' +
+      '    if (!config || config.version !== 3) return result;\n' +
+      '    result.configured = config.configured === true;\n' +
+      "    result.username = typeof config.username === 'string' ? config.username.trim() : '';\n" +
+      "    result.baseTopic = result.username ? `${result.username}/feeds` : '';\n" +
+      '    // Never persist a password in browser localStorage; this prototype uses\n' +
+      "    // OhStem's username-only configuration matching the original board code.\n" +
+      '    return result;\n' +
+      '  }\n' +
+      '  function migrate(_legacy) { return defaults(); }\n' +
+      '\n' +
+      '  function baseTopic(config) {\n' +
+      "    return config.provider === 'ohstem' ? (config.username ? `${config.username}/feeds` : '')\n" +
+      "      : config.provider === 'greensync' ? (config.username ? `greensync/${config.username}/feeds` : '')\n" +
+      '      : normalizeBase(config.baseTopic);\n' +
+      '  }\n' +
+      '\n' +
+      '  function resolve(config, ref) {\n' +
+      "    const value = String(ref?.value || '').trim();\n" +
+      "    if (ref?.kind === 'topic') return value;\n" +
+      '    const base = baseTopic(config);\n' +
+      '    return base ? `${base}/${value}` : value;\n' +
+      '  }\n' +
+      '\n' +
+      '  function topics(config, key) {\n' +
+      '    const binding = config.bindings[key];\n' +
+      '    return [...new Set([binding, ...(binding.aliases || [])].map((ref) => resolve(config, ref)))];\n' +
+      '  }\n' +
+      '\n' +
+      '  function active(config, key) {\n' +
+      "    if (key === 'presence') return config.features.heartbeat || config.features.sync;\n" +
+      '    return !REGISTRY[key].feature || config.features[REGISTRY[key].feature];\n' +
+      '  }\n' +
+      '\n' +
+      '  function routes(config, receiveOnly = false) {\n' +
+      '    const map = new Map();\n' +
+      '    for (const [key, meta] of Object.entries(REGISTRY)) {\n' +
+      "      if (!active(config, key) || (receiveOnly && meta.direction === 'tx')) continue;\n" +
+      '      topics(config, key).forEach((topic) => map.set(topic, key));\n' +
+      '    }\n' +
+      '    return map;\n' +
+      '  }\n' +
+      '\n' +
+      '  function validate(config, requireConnection = config.configured) {\n' +
+      '    const errors = {};\n' +
+      '    try {\n' +
+      '      const url = new URL(config.url);\n' +
+      "      if (!(config.provider === 'greensync' ? url.protocol === 'https:' : ['ws:', 'wss:'].includes(url.protocol))\n" +
+      '        || !url.hostname || url.hash || url.username || url.password) throw new Error();\n' +
+      "      if (typeof location !== 'undefined' && location.protocol === 'https:' && url.protocol === 'ws:') {\n" +
+      "        errors.url = 'Trang HTTPS cần broker wss://.';\n" +
+      '      }\n' +
+      "     } catch { errors.url = config.provider === 'greensync'\n" +
+      "       ? 'GreenSync cần địa chỉ Worker HTTPS hợp lệ.' : 'Nhập URL WebSocket ws:// hoặc wss:// hợp lệ.'; }\n" +
+      "     if (config.provider === 'greensync' && requireConnection && !/^[A-Za-z0-9_-]{1,40}$/.test(config.username)) {\n" +
+      "       errors.username = 'Nhập mã thiết bị gồm chữ, số, gạch ngang hoặc gạch dưới (tối đa 40 ký tự).';\n" +
+      '     }\n' +
+      "    if (config.provider === 'ohstem' && requireConnection && !config.username.trim()) errors.username = 'Nhập username giống khối kết nối OhStem.';\n" +
+      "    if (config.provider === 'ohstem' && /[\\s/+#\\u0000]/.test(config.username)) errors.username = 'Username không chứa khoảng trắng, /, + hoặc #.';\n" +
+      "    if (/[+#\\u0000]/.test(baseTopic(config))) errors.baseTopic = 'Topic gốc không được chứa +, # hoặc ký tự rỗng.';\n" +
+      '    const used = new Map();\n' +
+      '    for (const key of Object.keys(REGISTRY)) {\n' +
+      '      const binding = config.bindings[key];\n' +
+      '      [binding, ...(binding.aliases || [])].forEach((ref, index) => {\n' +
+      '        const field = `bindings.${key}.${index}`;\n' +
+      "        if (!ref.value || /[+#\\u0000]/.test(ref.value) || (ref.kind === 'channel' && /[\\s/]/.test(ref.value))) {\n" +
+      "          errors[field] = 'Nhập channel không chứa dấu /, khoảng trắng; topic không chứa +, # hoặc ký tự rỗng.';\n" +
+      '          return;\n' +
+      '        }\n' +
+      '        const topic = resolve(config, ref);\n' +
+      '        if (used.has(topic)) {\n' +
+      '          const previous = used.get(topic);\n' +
+      '          errors[field] = `Topic trùng với ${REGISTRY[previous.key].label}.`;\n' +
+      "          errors[previous.field] = 'Topic này đang được dùng ở mục khác hoặc kênh phụ.';\n" +
+      '        } else used.set(topic, { key, field });\n' +
+      '      });\n' +
+      "      if (REGISTRY[key].type === 'device' && (!binding.on.trim() || !binding.off.trim() || binding.on.trim() === binding.off.trim())) {\n" +
+      "        errors[`payload.${key}`] = 'Lệnh bật/tắt phải có nội dung và khác nhau.';\n" +
+      '      }\n' +
+      '    }\n' +
+      '    return errors;\n' +
+      '  }\n' +
+      '\n' +
+      '  function parseNumber(value) {\n' +
+      "    const text = String(value).trim().replace(',', '.');\n" +
+      '    return /^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(text) && Number.isFinite(Number(text)) ? Number(text) : NaN;\n' +
+      '  }\n' +
+      '\n' +
+      '  function parseDevice(config, key, value) {\n' +
+      '    const text = String(value).trim();\n' +
+      '    if (text === config.bindings[key].on.trim()) return true;\n' +
+      '    if (text === config.bindings[key].off.trim()) return false;\n' +
+      '    return null;\n' +
+      '  }\n' +
+      '\n' +
+      '  function validIrrigation(config) {\n' +
+      "    return !!config && ['moisture', 'schedule'].includes(config.mode)\n" +
+      '      && Array.isArray(config.days) && config.days.length > 0 && config.days.length <= 7\n' +
+      '      && config.days.every((day) => Number.isInteger(day) && day >= 0 && day <= 6)\n' +
+      '      && new Set(config.days).size === config.days.length\n' +
+      '      && Array.isArray(config.slots) && config.slots.length <= 32\n' +
+      "      && (config.mode !== 'schedule' || config.slots.length > 0)\n" +
+      "      && config.slots.every((slot) => slot && typeof slot.time === 'string'\n" +
+      '        && /^([01]\\d|2[0-3]):[0-5]\\d$/.test(slot.time)\n' +
+      '        && Number.isInteger(slot.seconds) && slot.seconds >= 1 && slot.seconds <= 60)\n' +
+      '      && new Set(config.slots.map((slot) => slot.time)).size === config.slots.length;\n' +
+      '  }\n' +
+      '\n' +
+      '  return { REGISTRY, clone, defaults, normalize, migrate, baseTopic, resolve, topics, active, routes, validate, parseNumber, parseDevice, validIrrigation };\n' +
+      '});\n'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    (function (root, factory) {
+      'use strict';
+      const api = factory();
+      if (typeof module === 'object' && module.exports) module.exports = api;
+      else root.SmartFarmConfig = api;
+    })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+      'use strict';
+    
+      // Protocol defaults only. Runtime routing always resolves the user's bindings.
+      const REGISTRY = {
+        temperature: { label: 'Nhiệt độ', channel: 'V2', direction: 'rx', type: 'number', sensor: 'temperature' },
+        humidity: { label: 'Độ ẩm không khí', channel: 'V3', direction: 'rx', type: 'number', sensor: 'humidity' },
+        soilOne: { label: 'Độ ẩm đất A0', channel: 'V1', direction: 'rx', type: 'number', sensor: 'soilOne' },
+        lightLux: { label: 'Ánh sáng lux', channel: 'V4', direction: 'rx', type: 'number', sensor: 'lightLux' },
+        co2Ppm: { label: 'CO₂ ppm', channel: 'V9', direction: 'rx', type: 'number', sensor: 'co2Ppm' },
+        lightSensor: { label: 'Ánh sáng tương đối (%)', channel: 'V11', direction: 'rx', type: 'number', sensor: 'light' },
+        light: { label: 'Đèn · Relay 2', channel: 'V5', direction: 'both', type: 'device' },
+        pump: { label: 'Bơm · Relay 3', channel: 'V6', direction: 'both', type: 'device' },
+        fan: { label: 'Quạt · Relay 4', channel: 'V7', direction: 'both', type: 'device' },
+        ricePump: { label: 'Máy bơm thuốc · Relay 1', channel: 'V21', direction: 'both', type: 'device' },
+        mode: { label: 'Chế độ (0: tự động, 1: thủ công)', channel: 'V8', direction: 'both', type: 'mode' },
+        presence: { label: 'Kiểm tra kết nối / đồng bộ', channel: 'V10', direction: 'both', type: 'presence' },
+        lightOn: { label: 'Ngưỡng bật đèn', channel: 'V12', direction: 'both', type: 'threshold' },
+        lightOff: { label: 'Ngưỡng tắt đèn', channel: 'V13', direction: 'both', type: 'threshold' },
+        soilDry: { label: 'Ngưỡng đất khô', channel: 'V14', direction: 'both', type: 'threshold' },
+        pumpDuration: { label: 'Thời gian tưới', channel: 'V15', direction: 'both', type: 'threshold' },
+        fanOn: { label: 'Ngưỡng bật quạt', channel: 'V16', direction: 'both', type: 'threshold' },
+        fanOff: { label: 'Ngưỡng tắt quạt', channel: 'V17', direction: 'both', type: 'threshold' },
+        irrigation: { label: 'Gửi cấu hình tưới', channel: 'V18', direction: 'tx', type: 'json', feature: 'irrigation' },
+        irrigationStatus: { label: 'Trạng thái xác nhận YOLO UNO', channel: 'V19', direction: 'rx', type: 'json', feature: 'irrigation' },
+        clock: { label: 'Đồng bộ giờ UTC', channel: 'V20', direction: 'tx', type: 'number', feature: 'irrigation' },
+      };
+      const clone = (value) => JSON.parse(JSON.stringify(value));
+      const normalizeBase = (value) => String(value || '').trim().replace(/^\/+|\/+$/g, '');
+    
+      function defaults() {
+        return {
+          version: 3, provider: 'ohstem', configured: false,
+          url: 'wss://mqtt.ohstem.vn:8084/mqtt', username: '', password: '', baseTopic: '',
+          features: { heartbeat: true, sync: true, irrigation: true },
+          bindings: Object.fromEntries(Object.entries(REGISTRY).map(([key, meta]) => [key, {
+            kind: 'channel', value: meta.channel, aliases: [],
+            ...(meta.type === 'device' ? { on: '1', off: '0' } : {}),
+          }])),
+        };
+      }
+    
+      // Fixed GS1 profile: never silently import old conflicting mappings.
+      function normalize(config) {
+        const result = defaults();
+        if (!config || config.version !== 3) return result;
+        result.configured = config.configured === true;
+        result.username = typeof config.username === 'string' ? config.username.trim() : '';
+        result.baseTopic = result.username ? `${result.username}/feeds` : '';
+        // Never persist a password in browser localStorage; this prototype uses
+        // OhStem's username-only configuration matching the original board code.
+        return result;
+      }
+      function migrate(_legacy) { return defaults(); }
+    
+      function baseTopic(config) {
+        return config.provider === 'ohstem' ? (config.username ? `${config.username}/feeds` : '')
+          : config.provider === 'greensync' ? (config.username ? `greensync/${config.username}/feeds` : '')
+          : normalizeBase(config.baseTopic);
+      }
+    
+      function resolve(config, ref) {
+        const value = String(ref?.value || '').trim();
+        if (ref?.kind === 'topic') return value;
+        const base = baseTopic(config);
+        return base ? `${base}/${value}` : value;
+      }
+    
+      function topics(config, key) {
+        const binding = config.bindings[key];
+        return [...new Set([binding, ...(binding.aliases || [])].map((ref) => resolve(config, ref)))];
+      }
+    
+      function active(config, key) {
+        if (key === 'presence') return config.features.heartbeat || config.features.sync;
+        return !REGISTRY[key].feature || config.features[REGISTRY[key].feature];
+      }
+    
+      function routes(config, receiveOnly = false) {
+        const map = new Map();
+        for (const [key, meta] of Object.entries(REGISTRY)) {
+          if (!active(config, key) || (receiveOnly && meta.direction === 'tx')) continue;
+          topics(config, key).forEach((topic) => map.set(topic, key));
+        }
+        return map;
+      }
+    
+      function validate(config, requireConnection = config.configured) {
+        const errors = {};
+        try {
+          const url = new URL(config.url);
+          if (!(config.provider === 'greensync' ? url.protocol === 'https:' : ['ws:', 'wss:'].includes(url.protocol))
+            || !url.hostname || url.hash || url.username || url.password) throw new Error();
+          if (typeof location !== 'undefined' && location.protocol === 'https:' && url.protocol === 'ws:') {
+            errors.url = 'Trang HTTPS cần broker wss://.';
+          }
+         } catch { errors.url = config.provider === 'greensync'
+           ? 'GreenSync cần địa chỉ Worker HTTPS hợp lệ.' : 'Nhập URL WebSocket ws:// hoặc wss:// hợp lệ.'; }
+         if (config.provider === 'greensync' && requireConnection && !/^[A-Za-z0-9_-]{1,40}$/.test(config.username)) {
+           errors.username = 'Nhập mã thiết bị gồm chữ, số, gạch ngang hoặc gạch dưới (tối đa 40 ký tự).';
+         }
+        if (config.provider === 'ohstem' && requireConnection && !config.username.trim()) errors.username = 'Nhập username giống khối kết nối OhStem.';
+        if (config.provider === 'ohstem' && /[\s/+#\u0000]/.test(config.username)) errors.username = 'Username không chứa khoảng trắng, /, + hoặc #.';
+        if (/[+#\u0000]/.test(baseTopic(config))) errors.baseTopic = 'Topic gốc không được chứa +, # hoặc ký tự rỗng.';
+        const used = new Map();
+        for (const key of Object.keys(REGISTRY)) {
+          const binding = config.bindings[key];
+          [binding, ...(binding.aliases || [])].forEach((ref, index) => {
+            const field = `bindings.${key}.${index}`;
+            if (!ref.value || /[+#\u0000]/.test(ref.value) || (ref.kind === 'channel' && /[\s/]/.test(ref.value))) {
+              errors[field] = 'Nhập channel không chứa dấu /, khoảng trắng; topic không chứa +, # hoặc ký tự rỗng.';
+              return;
+            }
+            const topic = resolve(config, ref);
+            if (used.has(topic)) {
+              const previous = used.get(topic);
+              errors[field] = `Topic trùng với ${REGISTRY[previous.key].label}.`;
+              errors[previous.field] = 'Topic này đang được dùng ở mục khác hoặc kênh phụ.';
+            } else used.set(topic, { key, field });
+          });
+          if (REGISTRY[key].type === 'device' && (!binding.on.trim() || !binding.off.trim() || binding.on.trim() === binding.off.trim())) {
+            errors[`payload.${key}`] = 'Lệnh bật/tắt phải có nội dung và khác nhau.';
+          }
+        }
+        return errors;
+      }
+    
+      function parseNumber(value) {
+        const text = String(value).trim().replace(',', '.');
+        return /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(text) && Number.isFinite(Number(text)) ? Number(text) : NaN;
+      }
+    
+      function parseDevice(config, key, value) {
+        const text = String(value).trim();
+        if (text === config.bindings[key].on.trim()) return true;
+        if (text === config.bindings[key].off.trim()) return false;
+        return null;
+      }
+    
+      function validIrrigation(config) {
+        return !!config && ['moisture', 'schedule'].includes(config.mode)
+          && Array.isArray(config.days) && config.days.length > 0 && config.days.length <= 7
+          && config.days.every((day) => Number.isInteger(day) && day >= 0 && day <= 6)
+          && new Set(config.days).size === config.days.length
+          && Array.isArray(config.slots) && config.slots.length <= 32
+          && (config.mode !== 'schedule' || config.slots.length > 0)
+          && config.slots.every((slot) => slot && typeof slot.time === 'string'
+            && /^([01]\d|2[0-3]):[0-5]\d$/.test(slot.time)
+            && Number.isInteger(slot.seconds) && slot.seconds >= 1 && slot.seconds <= 60)
+          && new Set(config.slots.map((slot) => slot.time)).size === config.slots.length;
+      }
+    
+      return { REGISTRY, clone, defaults, normalize, migrate, baseTopic, resolve, topics, active, routes, validate, parseNumber, parseDevice, validIrrigation };
+    });
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/greensync_telegram/GreenSync/worker/tests/yolouno-frontend.test.mjs:18:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: unsafe default old OhStem provider cannot send mismatched output channels
+not ok 52 - unsafe default old OhStem provider cannot send mismatched output channels
+  ---
+  duration_ms: 2.40835
+  type: 'test'
+  location: '/mnt/data/greensync_telegram/GreenSync/worker/tests/yolouno-frontend.test.mjs:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /if \(state\.config\.provider === 'ohstem'\) \{\s+setMqttStatus\('MQTT AGRINOVA V2/. Input:
+    
+    '(() => {\n' +
+      "  'use strict';\n" +
+      '\n' +
+      "  const STORAGE_KEY = 'greensync.gs1.mqtt.v3';\n" +
+      "  const LEGACY_STORAGE_KEY = 'greensync.gs1.no-legacy-import';\n" +
+      '  const Config = window.SmartFarmConfig;\n' +
+      '  const REGISTRY = Config.REGISTRY;\n' +
+      '  const Vision = window.GreenSyncVision;\n' +
+      '  let cameraResult = Vision.normalize(null);\n' +
+      '\n' +
+      '  const DEVICE_META = {\n' +
+      '    light: {\n' +
+      "      label: 'Đèn trồng cây',\n" +
+      "      toggleId: 'lightToggle',\n" +
+      "      statusId: 'lightControlStatus',\n" +
+      `      rowSelector: '[data-device="light"]',\n` +
+      "      icon: 'fa-lightbulb',\n" +
+      '    },\n' +
+      '    pump: {\n' +
+      "      label: 'Bơm tưới nước',\n" +
+      "      toggleId: 'pumpToggle',\n" +
+      "      statusId: 'pumpControlStatus',\n" +
+      `      rowSelector: '[data-device="pump"]',\n` +
+      "      icon: 'fa-faucet-drip',\n" +
+      '    },\n' +
+      '    ricePump: {\n' +
+      "      label: 'Máy bơm thuốc',\n" +
+      "      toggleId: 'ricePumpToggle',\n" +
+      "      statusId: 'ricePumpControlStatus',\n" +
+      `      rowSelector: '[data-device="ricePump"]',\n` +
+      "      icon: 'fa-faucet-drip',\n" +
+      '    },\n' +
+      '    fan: {\n' +
+      "      label: 'Quạt điều hòa',\n" +
+      "      toggleId: 'fanToggle',\n" +
+      "      statusId: 'fanControlStatus',\n" +
+      `      rowSelector: '[data-device="fan"]',\n` +
+      "      icon: 'fa-fan',\n" +
+      '    },\n' +
+      '  };\n' +
+      '\n' +
+      '  const DEFAULT_STATE = {\n' +
+      '    config: Config.defaults(),\n' +
+      '    sensors: {\n' +
+      '      temperature: null,\n' +
+      '      humidity: null,\n' +
+      '      light: null,\n' +
+      '      soilOne: null,\n' +
+      '      soilTwo: null,\n' +
+      '      co2Ppm: null,\n' +
+      '      lightLux: null,\n' +
+      '      updatedAt: null,\n' +
+      '    },\n' +
+      '    controls: {\n' +
+      '      iotMode: false,\n' +
+      '      light: false,\n' +
+      '      pump: false,\n' +
+      '      ricePump: false,\n' +
+      '      fan: false,\n' +
+      '      autoLight: false,\n' +
+      '      autoPump: false,\n' +
+      '      autoFan: false,\n' +
+      '    },\n' +
+      '    thresholds: {\n' +
+      '      lightOn: 3,\n' +
+      '      lightOff: 5,\n' +
+      '      soilDry: 40,\n' +
+      '      pumpDuration: 5,\n' +
+      '      fanOn: 42,\n' +
+      '      fanOff: 26,\n' +
+      '    },\n' +
+      '    irrigation: {\n' +
+      "      mode: 'moisture',\n" +
+      '      days: [0, 1, 2, 3, 4, 5, 6],\n' +
+      "      slots: [{ time: '08:00', seconds: 5 }, { time: '17:00', seconds: 5 }],\n" +
+      '    },\n' +
+      "    cameraUrl: '',\n" +
+      '    history: [],\n' +
+      '    alerts: [],\n' +
+      '    alertsByDate: {},\n' +
+      '    ui: {\n' +
+      "      alertDate: '',\n" +
+      '    },\n' +
+      '  };\n' +
+      '\n' +
+      '  const CHART_SERIES = [\n' +
+      "    { key: 'temperature', color: '#dc2626', normalize: (value) => clamp(((value - 10) / 35) * 100, 0, 100) },\n" +
+      "    { key: 'humidity', color: '#2563eb', normalize: (value) => clamp(value, 0, 100) },\n" +
+      "    { key: 'light', color: '#f59e0b', normalize: (value) => clamp(value, 0, 100) },\n" +
+      "    { key: 'soilAverage', color: '#16a34a', normalize: (value) => clamp(value, 0, 100) },\n" +
+      '  ];\n' +
+      '\n' +
+      '  const HISTORY_LIMIT = 240;\n' +
+      '  const ALERT_LIMIT = 36;\n' +
+      '  const PUMP_COOLDOWN_MS = 60_000;\n' +
+      '  const SENSOR_ALERT_COOLDOWN_MS = 75_000;\n' +
+      "  const SMART_FARM_PING = 'ARE U HERE';\n" +
+      "  const SMART_FARM_PONG = 'HERE';\n" +
+      "  const SMART_FARM_SYNC_REQUEST = 'SYNC_REQUEST';\n" +
+      '  const SMART_FARM_SYNC_GUARD_MS = 2500;\n' +
+      '  const SMART_FARM_HEARTBEAT_MS = 5000;\n' +
+      '  const SMART_FARM_TIMEOUT_MS = 15000;\n' +
+      '  const MQTT_HEALTH_CHECK_MS = 3000;\n' +
+      '\n' +
+      '  let demoDataActive = false;\n' +
+      '  let storageError = false;\n' +
+      '  let state = loadState();\n' +
+      '  let elements = {};\n' +
+      '  let mqttClient = null;\n' +
+      "  let gsNonce = '';\n" +
+      "  let gsBoot = '';\n" +
+      '  let gsLastProof = 0;\n' +
+      '  let gsLastSnapshot = 0;\n' +
+      '  let gsPending = new Map();\n' +
+      '  let gsLightScale = null;\n' +
+      '  let gsLastThresholdEdit = 0;\n' +
+      '  let gsStatusOutputs = {light:null,pump:null,fan:null,ricePump:null};\n' +
+      '  const gsReady = () => Boolean(mqttConnected && mqttSubscribed && gsBoot && gsLastProof && Date.now()-gsLastProof < 15000 && gsLastSnapshot && Date.now()-gsLastSnapshot < 15000);\n' +
+      '  function gsReset() {\n' +
+      "    gsNonce = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2,'0')).join('');\n" +
+      "    gsBoot = ''; gsLastProof = 0; gsLastSnapshot = 0; gsPending.clear(); gsLightScale=null;\n" +
+      '    gsStatusOutputs = {light:null,pump:null,fan:null,ricePump:null};\n' +
+      '    cameraResult = Vision.normalize({status:"no_data"});\n' +
+      '    renderCamera();\n' +
+      '    state.controls.autoLight = state.controls.autoPump = state.controls.autoFan = false;\n' +
+      '    state.sensors = Config.clone(DEFAULT_STATE.sensors);\n' +
+      '    state.controls.iotMode = false;\n' +
+      '    state.controls.light = state.controls.pump = state.controls.fan = state.controls.ricePump = false;\n' +
+      '    webPumpOn = false;\n' +
+      '    window.clearTimeout(autoPumpTimer); autoPumpTimer = null; autoPumpStarted = false;\n' +
+      '    invalidateEspModeConfirmation();\n' +
+      '    renderControls(); renderMode(); renderAutomation(); renderSensorCards(); gsAvailability();\n' +
+      '  }\n' +
+      '  function gsAvailability() {\n' +
+      '    const ready = gsReady();\n' +
+      '    const manual = ready && state.controls.iotMode;\n' +
+      '    Object.entries(DEVICE_META).forEach(([key,meta]) => { const el=elements[meta.toggleId]; if(el)el.disabled=!manual||gsStatusOutputs[key]===null; });\n' +
+      "    for(const key of ['modeEspAuto','modeIotManual']) if(elements[key])elements[key].disabled=!ready;\n" +
+      "    for(const key of ['autoLightToggle','autoPumpToggle','autoFanToggle']) if(elements[key])elements[key].disabled=!manual;\n" +
+      "    for(const key of ['lightOnThreshold','lightOffThreshold','soilDryThreshold','pumpDurationSeconds','fanOnThreshold','fanOffThreshold']) if(elements[key])elements[key].disabled=!ready;\n" +
+      "    const banner=document.getElementById('gsSafety'), text=document.getElementById('gsSafetyText');\n" +
+      '    if(banner){banner.dataset.online=String(ready);banner.dataset.live=String(ready);}\n' +
+      "    if(text)text.textContent=ready?'Đã nhận xác nhận GS1 từ YOLO UNO. R2 đèn · R3 bơm tưới nước · R4 quạt · R1 máy bơm thuốc. Trạng thái là xác nhận lệnh relay, không phải cảm biến phản hồi tải.':'Đang chờ firmware GS1 và trạng thái mới. Lệnh điều khiển bị khóa; không cần đổi dây.';\n" +
+      "    const save=document.querySelector('#irrigationForm button[type=submit]');if(save)save.disabled=!ready;\n" +
+      "    const activate=document.getElementById('activateEspIrrigation');if(activate&&!ready)activate.disabled=true;\n" +
+      '  }\n' +
+      '\n' +
+      '  let mqttConnected = false;\n' +
+      '  let mqttGeneration = 0;\n' +
+      '  let mqttSubscribed = false;\n' +
+      '  let subscriptionVersion = 0;\n' +
+      '  let incomingRoutes = new Map();\n' +
+      '  let webPumpOn = false;\n' +
+      '  let settingsDraft = null;\n' +
+      '  let settingsTrigger = null;\n' +
+      '  let settingsGroup = null;\n' +
+      '  let noticeTimer = null;\n' +
+      '  let smartFarmConnected = false;\n' +
+      '  let smartFarmLastSeenAt = 0;\n' +
+      '  let smartFarmSyncRequestedAt = 0;\n' +
+      '  let smartFarmHeartbeatTimer = null;\n' +
+      '  let pendingMessages = [];\n' +
+      '  let alertThrottle = new Map();\n' +
+      '  let autoPumpTimer = null;\n' +
+      '  let autoPumpStarted = false;\n' +
+      '  let lastPumpCycleAt = 0;\n' +
+      '  let irrigationDirty = false;\n' +
+      '  let irrigationPending = null;\n' +
+      '  let irrigationAckTimer = null;\n' +
+      '  let espConfirmedManualMode = null;\n' +
+      "  let espActivationState = 'idle';\n" +
+      '  let espActivationTimer = null;\n' +
+      '  let espIrrigationConfig = null;\n' +
+      '  let espClockReady = false;\n' +
+      '\n' +
+      '  const SENSOR_KEYS = Object.keys(REGISTRY).filter((key) => REGISTRY[key].sensor);\n' +
+      "  const THRESHOLD_KEYS = Object.keys(REGISTRY).filter((key) => REGISTRY[key].type === 'threshold');\n" +
+      '  const SETTINGS_GROUPS = {\n' +
+      "    sensors: { title: 'Cảm biến', keys: SENSOR_KEYS },\n" +
+      "    temperature: { title: 'Nhiệt độ', keys: ['temperature'] },\n" +
+      "    humidity: { title: 'Độ ẩm không khí', keys: ['humidity'] },\n" +
+      "    lightSensor: { title: 'Ánh sáng', keys: ['lightSensor','lightLux'] },\n" +
+      "    soil: { title: 'Độ ẩm đất', keys: ['soilOne'] },\n" +
+      "    soilOne: { title: 'Đất khu A', keys: ['soilOne'] },\n" +
+      "    soilTwo: { title: 'Không lắp cảm biến thứ hai', keys: [] },\n" +
+      "    controls: { title: 'Điều khiển và chế độ', keys: ['mode', 'light', 'pump', 'fan', 'ricePump'] },\n" +
+      "    light: { title: 'Đèn trồng cây', keys: ['light'] },\n" +
+      "    pump: { title: 'Bơm tưới nước', keys: ['pump'] },\n" +
+      "    ricePump: { title: 'Máy bơm thuốc', keys: ['ricePump'] },\n" +
+      "    fan: { title: 'Quạt điều hòa', keys: ['fan'] },\n" +
+      "    automation: { title: 'Luật vận hành', keys: THRESHOLD_KEYS },\n" +
+      "    ruleLight: { title: 'Luật bật/tắt đèn', keys: ['lightOn', 'lightOff'] },\n" +
+      "    rulePump: { title: 'Luật tưới nước', keys: ['soilDry', 'pumpDuration'] },\n" +
+      "    ruleFan: { title: 'Luật bật/tắt quạt', keys: ['fanOn', 'fanOff'] },\n" +
+      "    irrigation: { title: 'Tưới tự động trên YOLO UNO', keys: ['irrigation', 'irrigationStatus', 'clock', 'mode', 'soilDry', 'pumpDuration'] },\n" +
+      "    camera: { title: 'Luồng camera', keys: [] },\n" +
+      "    connection: { title: 'Kết nối MQTT', keys: ['presence'] },\n" +
+      '  };\n' +
+      '\n' +
+      '  function initSettings() {\n' +
+      '    // One configuration hub in the Settings tab. Avoid injecting duplicate gear buttons.\n' +
+      "    document.addEventListener('click', (event) => {\n" +
+      "      const trigger = event.target.closest('[data-settings]');\n" +
+      '      if (!trigger) return;\n' +
+      '      event.preventDefault();\n' +
+      '      event.stopPropagation();\n' +
+      '      openSettings(trigger.dataset.settings, trigger);\n' +
+      '    });\n' +
+      "    const dialog = document.getElementById('settingsDialog');\n" +
+      '    const close = () => dialog.close();\n' +
+      "    document.getElementById('closeSettings').addEventListener('click', close);\n" +
+      "    document.getElementById('cancelSettings').addEventListener('click', close);\n" +
+      "    dialog.addEventListener('close', () => {\n" +
+      '      settingsDraft = null;\n' +
+      "      document.body.classList.remove('settings-open');\n" +
+      '      settingsTrigger?.focus();\n' +
+      '    });\n' +
+      "    dialog.addEventListener('keydown', (event) => {\n" +
+      "      if (event.key !== 'Tab') return;\n" +
+      `      const focusable = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]\n` +
+      '        .filter((element) => element.getClientRects().length);\n' +
+      '      const first = focusable[0], last = focusable[focusable.length - 1];\n' +
+      '      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }\n' +
+      '      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }\n' +
+      '    });\n' +
+      "    document.getElementById('settingsForm').addEventListener('submit', saveSettings);\n" +
+      "    const fields = document.getElementById('settingsFields');\n" +
+      "    fields.addEventListener('input', updateSettingsDraft);\n" +
+      "    fields.addEventListener('change', updateSettingsDraft);\n" +
+      "    fields.addEventListener('click', (event) => {\n" +
+      "      const add = event.target.closest('[data-add-alias]');\n" +
+      "      const remove = event.target.closest('[data-remove-alias]');\n" +
+      '      if (add) {\n' +
+      "        settingsDraft.config.bindings[add.dataset.addAlias].aliases.push({ kind: 'channel', value: '' });\n" +
+      '        renderSettingsFields();\n' +
+      '  '... 70227 more characters
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    (() => {
+      'use strict';
+    
+      const STORAGE_KEY = 'greensync.gs1.mqtt.v3';
+      const LEGACY_STORAGE_KEY = 'greensync.gs1.no-legacy-import';
+      const Config = window.SmartFarmConfig;
+      const REGISTRY = Config.REGISTRY;
+      const Vision = window.GreenSyncVision;
+      let cameraResult = Vision.normalize(null);
+    
+      const DEVICE_META = {
+        light: {
+          label: 'Đèn trồng cây',
+          toggleId: 'lightToggle',
+          statusId: 'lightControlStatus',
+          rowSelector: '[data-device="light"]',
+          icon: 'fa-lightbulb',
+        },
+        pump: {
+          label: 'Bơm tưới nước',
+          toggleId: 'pumpToggle',
+          statusId: 'pumpControlStatus',
+          rowSelector: '[data-device="pump"]',
+          icon: 'fa-faucet-drip',
+        },
+        ricePump: {
+          label: 'Máy bơm thuốc',
+          toggleId: 'ricePumpToggle',
+          statusId: 'ricePumpControlStatus',
+          rowSelector: '[data-device="ricePump"]',
+          icon: 'fa-faucet-drip',
+        },
+        fan: {
+          label: 'Quạt điều hòa',
+          toggleId: 'fanToggle',
+          statusId: 'fanControlStatus',
+          rowSelector: '[data-device="fan"]',
+          icon: 'fa-fan',
+        },
+      };
+    
+      const DEFAULT_STATE = {
+        config: Config.defaults(),
+        sensors: {
+          temperature: null,
+          humidity: null,
+          light: null,
+          soilOne: null,
+          soilTwo: null,
+          co2Ppm: null,
+          lightLux: null,
+          updatedAt: null,
+        },
+        controls: {
+          iotMode: false,
+          light: false,
+          pump: false,
+          ricePump: false,
+          fan: false,
+          autoLight: false,
+          autoPump: false,
+          autoFan: false,
+        },
+        thresholds: {
+          lightOn: 3,
+          lightOff: 5,
+          soilDry: 40,
+          pumpDuration: 5,
+          fanOn: 42,
+          fanOff: 26,
+        },
+        irrigation: {
+          mode: 'moisture',
+          days: [0, 1, 2, 3, 4, 5, 6],
+          slots: [{ time: '08:00', seconds: 5 }, { time: '17:00', seconds: 5 }],
+        },
+        cameraUrl: '',
+        history: [],
+        alerts: [],
+        alertsByDate: {},
+        ui: {
+          alertDate: '',
+        },
+      };
+    
+      const CHART_SERIES = [
+        { key: 'temperature', color: '#dc2626', normalize: (value) => clamp(((value - 10) / 35) * 100, 0, 100) },
+        { key: 'humidity', color: '#2563eb', normalize: (value) => clamp(value, 0, 100) },
+        { key: 'light', color: '#f59e0b', normalize: (value) => clamp(value, 0, 100) },
+        { key: 'soilAverage', color: '#16a34a', normalize: (value) => clamp(value, 0, 100) },
+      ];
+    
+      const HISTORY_LIMIT = 240;
+      const ALERT_LIMIT = 36;
+      const PUMP_COOLDOWN_MS = 60_000;
+      const SENSOR_ALERT_COOLDOWN_MS = 75_000;
+      const SMART_FARM_PING = 'ARE U HERE';
+      const SMART_FARM_PONG = 'HERE';
+      const SMART_FARM_SYNC_REQUEST = 'SYNC_REQUEST';
+      const SMART_FARM_SYNC_GUARD_MS = 2500;
+      const SMART_FARM_HEARTBEAT_MS = 5000;
+      const SMART_FARM_TIMEOUT_MS = 15000;
+      const MQTT_HEALTH_CHECK_MS = 3000;
+    
+      let demoDataActive = false;
+      let storageError = false;
+      let state = loadState();
+      let elements = {};
+      let mqttClient = null;
+      let gsNonce = '';
+      let gsBoot = '';
+      let gsLastProof = 0;
+      let gsLastSnapshot = 0;
+      let gsPending = new Map();
+      let gsLightScale = null;
+      let gsLastThresholdEdit = 0;
+      let gsStatusOutputs = {light:null,pump:null,fan:null,ricePump:null};
+      const gsReady = () => Boolean(mqttConnected && mqttSubscribed && gsBoot && gsLastProof && Date.now()-gsLastProof < 15000 && gsLastSnapshot && Date.now()-gsLastSnapshot < 15000);
+      function gsReset() {
+        gsNonce = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2,'0')).join('');
+        gsBoot = ''; gsLastProof = 0; gsLastSnapshot = 0; gsPending.clear(); gsLightScale=null;
+        gsStatusOutputs = {light:null,pump:null,fan:null,ricePump:null};
+        cameraResult = Vision.normalize({status:"no_data"});
+        renderCamera();
+        state.controls.autoLight = state.controls.autoPump = state.controls.autoFan = false;
+        state.sensors = Config.clone(DEFAULT_STATE.sensors);
+        state.controls.iotMode = false;
+        state.controls.light = state.controls.pump = state.controls.fan = state.controls.ricePump = false;
+        webPumpOn = false;
+        window.clearTimeout(autoPumpTimer); autoPumpTimer = null; autoPumpStarted = false;
+        invalidateEspModeConfirmation();
+        renderControls(); renderMode(); renderAutomation(); renderSensorCards(); gsAvailability();
+      }
+      function gsAvailability() {
+        const ready = gsReady();
+        const manual = ready && state.controls.iotMode;
+        Object.entries(DEVICE_META).forEach(([key,meta]) => { const el=elements[meta.toggleId]; if(el)el.disabled=!manual||gsStatusOutputs[key]===null; });
+        for(const key of ['modeEspAuto','modeIotManual']) if(elements[key])elements[key].disabled=!ready;
+        for(const key of ['autoLightToggle','autoPumpToggle','autoFanToggle']) if(elements[key])elements[key].disabled=!manual;
+        for(const key of ['lightOnThreshold','lightOffThreshold','soilDryThreshold','pumpDurationSeconds','fanOnThreshold','fanOffThreshold']) if(elements[key])elements[key].disabled=!ready;
+        const banner=document.getElementById('gsSafety'), text=document.getElementById('gsSafetyText');
+        if(banner){banner.dataset.online=String(ready);banner.dataset.live=String(ready);}
+        if(text)text.textContent=ready?'Đã nhận xác nhận GS1 từ YOLO UNO. R2 đèn · R3 bơm tưới nước · R4 quạt · R1 máy bơm thuốc. Trạng thái là xác nhận lệnh relay, không phải cảm biến phản hồi tải.':'Đang chờ firmware GS1 và trạng thái mới. Lệnh điều khiển bị khóa; không cần đổi dây.';
+        const save=document.querySelector('#irrigationForm button[type=submit]');if(save)save.disabled=!ready;
+        const activate=document.getElementById('activateEspIrrigation');if(activate&&!ready)activate.disabled=true;
+      }
+    
+      let mqttConnected = false;
+      let mqttGeneration = 0;
+      let mqttSubscribed = false;
+      let subscriptionVersion = 0;
+      let incomingRoutes = new Map();
+      let webPumpOn = false;
+      let settingsDraft = null;
+      let settingsTrigger = null;
+      let settingsGroup = null;
+      let noticeTimer = null;
+      let smartFarmConnected = false;
+      let smartFarmLastSeenAt = 0;
+      let smartFarmSyncRequestedAt = 0;
+      let smartFarmHeartbeatTimer = null;
+      let pendingMessages = [];
+      let alertThrottle = new Map();
+      let autoPumpTimer = null;
+      let autoPumpStarted = false;
+      let lastPumpCycleAt = 0;
+      let irrigationDirty = false;
+      let irrigationPending = null;
+      let irrigationAckTimer = null;
+      let espConfirmedManualMode = null;
+      let espActivationState = 'idle';
+      let espActivationTimer = null;
+      let espIrrigationConfig = null;
+      let espClockReady = false;
+    
+      const SENSOR_KEYS = Object.keys(REGISTRY).filter((key) => REGISTRY[key].sensor);
+      const THRESHOLD_KEYS = Object.keys(REGISTRY).filter((key) => REGISTRY[key].type === 'threshold');
+      const SETTINGS_GROUPS = {
+        sensors: { title: 'Cảm biến', keys: SENSOR_KEYS },
+        temperature: { title: 'Nhiệt độ', keys: ['temperature'] },
+        humidity: { title: 'Độ ẩm không khí', keys: ['humidity'] },
+        lightSensor: { title: 'Ánh sáng', keys: ['lightSensor','lightLux'] },
+        soil: { title: 'Độ ẩm đất', keys: ['soilOne'] },
+        soilOne: { title: 'Đất khu A', keys: ['soilOne'] },
+        soilTwo: { title: 'Không lắp cảm biến thứ hai', keys: [] },
+        controls: { title: 'Điều khiển và chế độ', keys: ['mode', 'light', 'pump', 'fan', 'ricePump'] },
+        light: { title: 'Đèn trồng cây', keys: ['light'] },
+        pump: { title: 'Bơm tưới nước', keys: ['pump'] },
+        ricePump: { title: 'Máy bơm thuốc', keys: ['ricePump'] },
+        fan: { title: 'Quạt điều hòa', keys: ['fan'] },
+        automation: { title: 'Luật vận hành', keys: THRESHOLD_KEYS },
+        ruleLight: { title: 'Luật bật/tắt đèn', keys: ['lightOn', 'lightOff'] },
+        rulePump: { title: 'Luật tưới nước', keys: ['soilDry', 'pumpDuration'] },
+        ruleFan: { title: 'Luật bật/tắt quạt', keys: ['fanOn', 'fanOff'] },
+        irrigation: { title: 'Tưới tự động trên YOLO UNO', keys: ['irrigation', 'irrigationStatus', 'clock', 'mode', 'soilDry', 'pumpDuration'] },
+        camera: { title: 'Luồng camera', keys: [] },
+        connection: { title: 'Kết nối MQTT', keys: ['presence'] },
+      };
+    
+      function initSettings() {
+        // One configuration hub in the Settings tab. Avoid injecting duplicate gear buttons.
+        document.addEventListener('click', (event) => {
+          const trigger = event.target.closest('[data-settings]');
+          if (!trigger) return;
+          event.preventDefault();
+          event.stopPropagation();
+          openSettings(trigger.dataset.settings, trigger);
+        });
+        const dialog = document.getElementById('settingsDialog');
+        const close = () => dialog.close();
+        document.getElementById('closeSettings').addEventListener('click', close);
+        document.getElementById('cancelSettings').addEventListener('click', close);
+        dialog.addEventListener('close', () => {
+          settingsDraft = null;
+          document.body.classList.remove('settings-open');
+          settingsTrigger?.focus();
+        });
+        dialog.addEventListener('keydown', (event) => {
+          if (event.key !== 'Tab') return;
+          const focusable = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]
+            .filter((element) => element.getClientRects().length);
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        });
+        document.getElementById('settingsForm').addEventListener('submit', saveSettings);
+        const fields = document.getElementById('settingsFields');
+        fields.addEventListener('input', updateSettingsDraft);
+        fields.addEventListener('change', updateSettingsDraft);
+        fields.addEventListener('click', (event) => {
+          const add = event.target.closest('[data-add-alias]');
+          const remove = event.target.closest('[data-remove-alias]');
+          if (add) {
+            settingsDraft.config.bindings[add.dataset.addAlias].aliases.push({ kind: 'channel', value: '' });
+            renderSettingsFields();
+            fields.querySelector(`[data-binding="${add.dataset.addAlias}"] .binding-ref:last-of-type input`)?.focus();
+          }
+          if (remove) {
+            settingsDraft.config.bindings[remove.dataset.removeAlias].aliases.splice(Number(remove.dataset.index), 1);
+            renderSettingsFields();
+            fields.querySelector(`[data-add-alias="${remove.dataset.removeAlias}"]`)?.focus();
+          }
+        });
+      }
+    
+      function openSettings(group, trigger) {
+        settingsGroup = group;
+        settingsTrigger = trigger;
+        settingsDraft = { config: Config.clone(state.config), cameraUrl: state.cameraUrl };
+        document.getElementById('settingsTitle').textContent = `Cấu hình · ${SETTINGS_GROUPS[group].title}`;
+        document.getElementById('settingsError').hidden = true;
+        renderSettingsFields();
+        document.body.classList.add('settings-open');
+        document.getElementById('settingsDialog').showModal();
+      }
+    
+      function settingsField(label, control, errorKey) {
+        const id = `settings-error-${errorKey.replace(/[^a-zA-Z0-9]/g, '-')}`;
+        return `<div class="settings-field"><label>${escapeHtml(label)}${control.replace(/<(input|select|textarea)\b/, `<$1 aria-describedby="${id}"`)}</label><small id="${id}" class="settings-field-error" data-error-for="${errorKey}"></small></div>`;
+      }
+    
+      function renderSettingsFields() {
+        const config = settingsDraft.config;
+        const html = [];
+        if (settingsGroup === 'connection') {
+          html.push('<p class="configuration-hint"><strong>OhStem MQTT · GreenSync GS1</strong><br>Nhập username MQTT mới, trùng với firmware GS1. Không dùng username của chương trình AGRINOVA cũ. Máy chủ: mqtt.ohstem.vn; trình duyệt WSS: 8084.</p>');
+          html.push(settingsField('Username MQTT mới', `<input data-config="username" type="text" autocomplete="off" value="${escapeHtml(config.username)}" placeholder="Tên duy nhất của dự án">`, 'username'));
+        }
+        if (settingsGroup === 'camera') {
+          html.push(settingsField('IP camera trong mạng nội bộ', `<input data-camera-url type="text" inputmode="url" value="${escapeHtml(settingsDraft.cameraUrl || '')}" placeholder="192.168.1.50">`, 'cameraUrl'));
+          html.push('<p class="configuration-hint">Nhập IP hoặc http://IP/stream. Video mở trong tab riêng. Để trống nếu chưa biết IP.</p>');
+        }
+        SETTINGS_GROUPS[settingsGroup].keys.forEach(key=>{
+          if(!REGISTRY[key])return;
+          html.push(`<p class="configuration-hint"><strong>${escapeHtml(REGISTRY[key].label)}</strong> · ${escapeHtml(REGISTRY[key].channel)} (cố định)</p>`);
+        });
+        html.push('<p class="configuration-hint">Ánh xạ cố định để tránh bật nhầm thiết bị. Không thay đổi cổng phần cứng.</p>');
+        document.getElementById('settingsFields').innerHTML = html.join('');
+      }
+    
+      function updateSettingsDraft(event) {
+        if(event.target.dataset.config==='username')settingsDraft.config.username=event.target.value;
+        if(event.target.hasAttribute('data-camera-url')) settingsDraft.cameraUrl=event.target.value;
+      }
+    
+      function renderTopicPreviews() {
+        document.querySelectorAll('[data-preview]').forEach((element) => {
+          const binding = settingsDraft.config.bindings[element.dataset.preview];
+          const index = Number(element.dataset.index);
+          const ref = index ? binding.aliases[index - 1] : binding;
+          element.textContent = `Topic thực tế: ${Config.resolve(settingsDraft.config, ref) || '—'}${ref.kind === 'channel' && settingsDraft.config.provider === 'ohstem' && !settingsDraft.config.username ? ' (nhập username trong Kết nối)' : ''}`;
+        });
+      }
+    
+      function showSettingsErrors(errors) {
+        document.querySelectorAll('[data-error-for]').forEach((element) => { element.textContent = errors[element.dataset.errorFor] || ''; });
+        document.querySelectorAll('#settingsFields [aria-describedby]').forEach((input) => {
+          input.setAttribute('aria-invalid', String(Boolean(document.getElementById(input.getAttribute('aria-describedby'))?.textContent)));
+        });
+        const summary = document.getElementById('settingsError');
+        summary.hidden = !Object.keys(errors).length;
+        summary.textContent = Object.values(errors)[0] || '';
+        document.querySelector('#settingsFields [aria-invalid="true"]')?.focus();
+      }
+    
+      function saveSettings(event) {
+        event.preventDefault();
+        const draft = settingsDraft;
+        const config = Config.normalize(draft.config);
+        if (settingsGroup === 'connection') config.configured = true;
+        const errors = settingsGroup === 'camera' ? {} : Config.validate(config);
+        const cameraUrl = settingsGroup === 'camera' ? Vision.streamUrl(draft.cameraUrl) : state.cameraUrl;
+        if (settingsGroup === 'camera' && cameraUrl === null) errors.cameraUrl = 'Nhập IP nội bộ hợp lệ, ví dụ 192.168.1.50, hoặc http://192.168.1.50/stream.';
+        const mqttChanged = JSON.stringify(config) !== JSON.stringify(state.config);
+        if (mqttChanged && (webPumpOn || autoPumpStarted || state.controls.ricePump || gsPending.get('ricePump')?.value === true)) errors.connection = 'Tắt bơm qua cấu hình hiện tại trước khi đổi kết nối hoặc channel.';
+        if (Object.keys(errors).length) { showSettingsErrors(errors); return; }
+        const candidate = { ...state, config, cameraUrl };
+        if (mqttChanged) {
+          candidate.sensors = Config.clone(DEFAULT_STATE.sensors);
+          candidate.history = [];
+          candidate.controls = { ...state.controls, iotMode: false, light: false, pump: false, ricePump: false, fan: false, autoLight: false, autoPump: false, autoFan: false };
+        }
+        if (!persistState(candidate)) {
+          showSettingsErrors({ storage: 'Không lưu được cấu hình. Kiểm tra bộ nhớ trình duyệt rồi thử lại.' });
+          return;
+        }
+        if (mqttChanged) {
+          disconnectMqtt();
+          window.clearTimeout(autoPumpTimer);
+          autoPumpTimer = null;
+          autoPumpStarted = false;
+          lastPumpCycleAt = 0;
+          alertThrottle.clear();
+        }
+        const cameraChanged = state.cameraUrl !== candidate.cameraUrl;
+        state = candidate;
+        renderAll();
+        renderConfiguration();
+        if (cameraChanged) {renderCamera({ forceReload: true });window.dispatchEvent(new Event('greensync:camera-changed'));}
+        if (mqttChanged) connectMqtt();
+        document.getElementById('settingsDialog').close();
+        notifySettings('Đã lưu cấu hình trên trình duyệt này.');
+      }
+    
+      function renderConfiguration() {
+        const configured = state.config.configured;
+        document.getElementById('connectionHint').textContent = configured
+          ? `${state.config.url} · ${Config.baseTopic(state.config) || 'Topic đầy đủ'}`
+          : 'Chọn bánh răng, nhập username giống khối kết nối OhStem và lưu để bắt đầu.';
+        const map = document.getElementById('topicMap');
+        map.replaceChildren();
+        Object.entries(REGISTRY).forEach(([key, meta]) => {
+          if (!Config.active(state.config, key)) return;
+          const item = document.createElement('span');
+          item.textContent = `${meta.label}: ${Config.topics(state.config, key).join(', ')}`;
+          map.append(item);
+        });
+        document.querySelectorAll('.controls-panel input, .controls-panel [data-mode], .automation-list input').forEach((input) => { input.disabled = !configured || !gsReady(); });
+        const irrigationEnabled = configured && state.config.features.irrigation;
+        document.querySelectorAll('#irrigationForm input, #irrigationForm button').forEach((input) => { input.disabled = !irrigationEnabled; });
+        if (irrigationEnabled) renderIrrigation();
+        else irrigationStatus('Chưa bật hỗ trợ tưới trên YOLO UNO. Cấu hình bằng bánh răng của khối.');
+        renderEspIrrigationMode();
+        gsAvailability();
+      }
+    
+      function notifySettings(message, error = false) {
+        const element = document.getElementById('settingsNotice');
+        if (!element) return;
+        element.hidden = false;
+        element.classList.toggle('is-error', error);
+        element.textContent = message;
+        window.clearTimeout(noticeTimer);
+        if (!error) noticeTimer = window.setTimeout(() => { element.hidden = true; }, 6000);
+      }
+    
+      document.addEventListener('DOMContentLoaded', init);
+    
+      function init() {
+        bindElements();
+        hydrateInputs();
+        bindEvents();
+        bindIrrigation();
+        initSettings();
+        renderAll();
+        renderConfiguration();
+        updateClock();
+        connectMqtt();
+        if (storageError) notifySettings('Không đọc được cấu hình đã lưu. Kiểm tra bộ nhớ trình duyệt.', true);
+    
+        window.setInterval(updateClock, 1000);
+        window.setInterval(() => runFrontendAutomation('timer'), 4000);
+        window.setInterval(checkMqttConnectionHealth, MQTT_HEALTH_CHECK_MS);
+        window.addEventListener('resize', drawEnvironmentChart);
+        window.addEventListener('greensync:bridge-missing-sensors',(event)=>{
+          if(state.config.provider!=='greensync')return;
+          const allowed=new Set(['temperature','humidity','soilOne','soilTwo','light']);
+          let changed=false;
+          for(const key of event.detail?.keys||[]){
+            if(allowed.has(key)&&state.sensors[key]!==null){state.sensors[key]=null;changed=true;}
+          }
+          if(changed){saveState();renderSensorCards();drawEnvironmentChart();}
+        });
+        document.querySelector('.environment-panel')?.addEventListener('toggle', (event) => {
+          if (event.currentTarget.open) drawEnvironmentChart();
+        });
+      }
+    
+      function bindElements() {
+        [
+          'mqttConnectionStatus',
+          'mqttDetail',
+          'clockValue',
+          'temperatureValue',
+          'temperatureGauge',
+          'temperatureStatus',
+          'humidityValue',
+          'humidityGauge',
+          'humidityStatus',
+          'lightValue',
+          'lightGauge',
+          'lightStatus',
+          'soilAverageValue',
+          'soilGauge',
+          'soilStatus',
+          'soilOneValue',
+          'soilTwoValue',
+          'co2PpmValue', 'co2PpmStatus', 'lightLuxValue', 'lightLuxStatus',
+          'cropConditionValue',
+          'lastUpdatedValue',
+          'environmentChart',
+          'simulateDataButton',
+          'modeEspAuto',
+          'modeIotManual',
+          'lightToggle',
+          'pumpToggle',
+          'ricePumpToggle',
+          'fanToggle',
+          'lightControlStatus',
+          'pumpControlStatus',
+          'ricePumpControlStatus',
+          'fanControlStatus',
+          'autoLightToggle',
+          'autoPumpToggle',
+          'autoFanToggle',
+          'lightOnThreshold',
+          'lightOffThreshold',
+          'soilDryThreshold',
+          'pumpDurationSeconds',
+          'fanOnThreshold',
+          'fanOffThreshold',
+          'lightOnThresholdValue',
+          'lightOffThresholdValue',
+          'soilDryThresholdValue',
+          'fanOnThresholdValue',
+          'fanOffThresholdValue',
+          'cameraStatus',
+          'cameraIpText',
+          'aiVisionState',
+          'aiVisionConfidence',
+          'reconnectMqttButton',
+          'alertsList',
+          'clearAlertsButton',
+          'alertPrevDayButton',
+          'alertDateInput',
+          'alertTodayButton',
+          'alertNextDayButton',
+        ].forEach((id) => {
+          elements[id] = document.getElementById(id);
+        });
+    
+        elements.mqttStatusChip = document.querySelector('.status-chip--mqtt');
+      }
+    
+      function hydrateInputs() {
+    
+        setInputValue('lightOnThreshold', state.thresholds.lightOn);
+        setInputValue('lightOffThreshold', state.thresholds.lightOff);
+        setInputValue('soilDryThreshold', state.thresholds.soilDry);
+        setInputValue('pumpDurationSeconds', state.thresholds.pumpDuration);
+        setInputValue('fanOnThreshold', state.thresholds.fanOn);
+        setInputValue('fanOffThreshold', state.thresholds.fanOff);
+    
+        setChecked('autoLightToggle', state.controls.autoLight);
+        setChecked('autoPumpToggle', state.controls.autoPump);
+        setChecked('autoFanToggle', state.controls.autoFan);
+        setChecked('lightToggle', state.controls.light);
+        setChecked('pumpToggle', state.controls.pump);
+        setChecked('ricePumpToggle', state.controls.ricePump);
+        setChecked('fanToggle', state.controls.fan);
+      }
+    
+      function bindEvents() {
+        elements.modeEspAuto?.addEventListener('click', () => setIotMode(false, { source: 'user' }));
+        elements.modeIotManual?.addEventListener('click', () => setIotMode(true, { source: 'user' }));
+    
+        Object.keys(DEVICE_META).forEach((device) => {
+          const meta = DEVICE_META[device];
+          elements[meta.toggleId]?.addEventListener('change', (event) => {
+            setDevice(device, event.target.checked, { source: 'user' });
+          });
+        });
+    
+        elements.autoLightToggle?.addEventListener('change', (event) => {
+          setAutomationFlag('autoLight', event.target.checked);
+        });
+    
+        elements.autoPumpToggle?.addEventListener('change', (event) => {
+          setAutomationFlag('autoPump', event.target.checked);
+          if (!event.target.checked) stopAutoPumpCycle();
+        });
+    
+        elements.autoFanToggle?.addEventListener('change', (event) => {
+          setAutomationFlag('autoFan', event.target.checked);
+        });
+    
+        bindThreshold('lightOnThreshold', 'lightOn');
+        bindThreshold('lightOffThreshold', 'lightOff');
+        bindThreshold('soilDryThreshold', 'soilDry');
+        bindThreshold('pumpDurationSeconds', 'pumpDuration');
+        bindThreshold('fanOnThreshold', 'fanOn');
+        bindThreshold('fanOffThreshold', 'fanOff');
+    
+    
+        elements.reconnectMqttButton?.addEventListener('click', reconnectMqtt);
+        elements.clearAlertsButton?.addEventListener('click', () => {
+          const dateKey = getSelectedAlertDateKey();
+          state.alertsByDate[dateKey] = [];
+          state.alerts = [];
+          saveState();
+          renderAlerts();
+        });
+    
+        elements.alertPrevDayButton?.addEventListener('click', () => {
+          setAlertDate(shiftDateKey(getSelectedAlertDateKey(), -1));
+        });
+    
+        elements.alertNextDayButton?.addEventListener('click', () => {
+          setAlertDate(shiftDateKey(getSelectedAlertDateKey(), 1));
+        });
+    
+        elements.alertTodayButton?.addEventListener('click', () => {
+          setAlertDate(getDateKey());
+        });
+    
+        elements.alertDateInput?.addEventListener('change', () => {
+          setAlertDate(elements.alertDateInput.value);
+        });
+    
+        if(elements.simulateDataButton)elements.simulateDataButton.hidden=true;
+      }
+    
+      function bindThreshold(inputId, key) {
+        const input = elements[inputId];
+        if (!input) return;
+    
+        input.addEventListener('input', () => {
+          gsLastThresholdEdit=Date.now();
+          state.thresholds[key] = normalizeThreshold(key, input.value);
+          syncThresholdBounds(state.thresholds);
+          renderThresholdLabels();
+        });
+    
+        input.addEventListener('change', () => {
+          gsLastThresholdEdit=Date.now();
+          state.thresholds[key] = normalizeThreshold(key, input.value);
+          syncThresholdBounds(state.thresholds);
+          hydrateThresholdInputs();
+          saveState();
+          publishRuleParameters(key);
+          renderSensorCards();
+          runFrontendAutomation('threshold');
+        });
+      }
+    
+      function connectMqtt() {
+        if (mqttClient || mqttConnected) return;
+        if (!state.config.configured || Object.keys(Config.validate(state.config)).length) {
+          setMqttStatus('Chưa cấu hình kết nối', 'warning');
+          return;
+        }
+    
+        if (typeof mqtt === 'undefined') {
+          setMqttStatus('Thiếu thư viện MQTT', 'error');
+          return;
+        }
+    
+        setMqttStatus('Đang kết nối MQTT', 'connecting');
+    
+        const generation = ++mqttGeneration;
+        gsReset();
+        try {
+          mqttClient = mqtt.connect(state.config.url, {
+            clientId: `mekongstem_farm_${Math.random().toString(16).slice(2, 10)}`,
+            username: state.config.username,
+            password: state.config.password,
+            clean: true,
+            connectTimeout: 6000,
+            reconnectPeriod: 2500,
+          });
+        } catch (error) {
+          mqttClient = null;
+          setMqttStatus('Lỗi MQTT', 'error');
+          addAlert('MQTT', error.message || 'Không thể tạo kết nối MQTT.', 'danger', 'fa-plug-circle-xmark');
+          return;
+        }
+    
+        const client = mqttClient;
+        const current = () => generation === mqttGeneration && mqttClient === client;
+        client.on('connect', () => {
+          if (!current()) return;
+          gsReset();
+          mqttConnected = true;
+          mqttSubscribed = false;
+          smartFarmConnected = false;
+          smartFarmLastSeenAt = 0;
+          subscribeMqttTopics();
+        });
+    
+        client.on('reconnect', () => {
+          if (!current()) return;
+          ++subscriptionVersion;
+          gsReset();
+          invalidateEspModeConfirmation();
+          mqttConnected = false;
+          mqttSubscribed = false;
+          smartFarmConnected = false;
+          stopSmartFarmHeartbeat();
+          setMqttStatus('Đang kết nối lại', 'connecting');
+        });
+    
+        client.on('close', () => {
+          if (!current()) return;
+          ++subscriptionVersion;
+          gsReset();
+          invalidateEspModeConfirmation();
+          mqttConnected = false;
+          mqttSubscribed = false;
+          smartFarmConnected = false;
+          stopSmartFarmHeartbeat();
+          if (mqttClient) {
+            setMqttStatus('MQTT ngắt kết nối', 'error');
+          }
+        });
+    
+        client.on('error', (error) => {
+          if (!current()) return;
+          setMqttStatus('Lỗi MQTT', 'error');
+          addAlertThrottled('mqtt-error', 'MQTT', error.message || 'Broker trả về lỗi kết nối.', 'danger', 'fa-plug-circle-xmark', 60_000);
+        });
+    
+        client.on('message', (topic, payload, packet) => {
+          if (current() && mqttConnected && !packet?.retain) handleMqttMessage(topic, payload);
+        });
+      }
+    
+      function reconnectMqtt() {
+        const stopPending = webPumpOn && pendingMessages.some((item) => item.channel === 'pump' && item.message === state.config.bindings.pump.off);
+        disconnectMqtt();
+        connectMqtt();
+        // A manual retry uses the same routes; retain only an explicit pending stop.
+        if (stopPending && mqttClient) publishChannel('pump', state.config.bindings.pump.off);
+      }
+    
+      function disconnectMqtt() {
+        ++mqttGeneration;
+        ++subscriptionVersion;
+        const client = mqttClient;
+        mqttClient = null;
+        mqttConnected = false;
+        mqttSubscribed = false;
+        incomingRoutes.clear();
+        pendingMessages = [];
+        smartFarmConnected = false;
+        smartFarmLastSeenAt = 0;
+        smartFarmSyncRequestedAt = 0;
+        gsReset();
+        stopSmartFarmHeartbeat();
+        window.clearTimeout(irrigationAckTimer);
+        window.clearTimeout(espActivationTimer);
+        irrigationPending = null;
+        espActivationState = 'idle';
+        espConfirmedManualMode = null;
+        espIrrigationConfig = null;
+        espClockReady = false;
+        irrigationDirty = false;
+        irrigationStatus('Chưa nhận cấu hình từ YOLO UNO trên kết nối này.');
+        renderEspIrrigationMode();
+        client?.end(true);
+      }
+    
+      function subscribeMqttTopics() {
+        if (!mqttClient || !mqttConnected) return;
+    
+        incomingRoutes = Config.routes(state.config, true);
+        const client = mqttClient;
+        const generation = mqttGeneration;
+        const subscription = ++subscriptionVersion;
+        client.subscribe(Array.from(incomingRoutes.keys()), { qos: 0 }, (error, granted) => {
+          if (client !== mqttClient || generation !== mqttGeneration || subscription !== subscriptionVersion || !mqttConnected) return;
+          if (error || granted?.some((item) => item.qos === 128)) {
+            setMqttStatus('Lỗi nghe topic', 'error');
+            addAlert('MQTT', error?.message || 'Broker từ chối subscribe topic.', 'danger', 'fa-triangle-exclamation');
+            return;
+          }
+    
+          mqttSubscribed = true;
+          updateMqttDetail();
+          setMqttStatus(state.config.features.heartbeat ? 'MQTT OK - chờ Smart Farm' : 'MQTT đã kết nối', state.config.features.heartbeat ? 'warning' : 'online');
+          startSmartFarmHeartbeat();
+          gsAvailability();
+          addAlertThrottled('mqtt-online', 'MQTT', 'Đã sẵn sàng nhận dữ liệu Smart Farm.', 'info', 'fa-wifi', 30_000);
+        });
+      }
+    
+      function handleMqttMessage(topic, payload) {
+        const message = payload.toString().trim();
+        const channel = incomingRoutes.get(String(topic));
+        if(channel === 'presence') {handleSmartFarmPresence(message);return;}
+        // Only the explicit full firmware snapshot is authoritative. Ignore broker
+        // loopback, bare legacy values, and unrelated status from older firmware.
+        if(channel !== 'irrigationStatus' || !gsBoot || !gsLastProof || Date.now()-gsLastProof >= 15000) return;
+        let status;
+        try {status=JSON.parse(message);} catch (_) {return;}
+        if(status.protocol !== 'GS1' || status.boot !== gsBoot || !status.sensors || !status.outputs || typeof status.manual_mode !== 'boolean' || !Config.validIrrigation(status.config)) return;
+        const first = !gsLastSnapshot;
+        gsLastSnapshot = Date.now();
+        markSmartFarmOnline();
+        for(const key of ['temperature','humidity','soilOne','light','lightLux','co2Ppm']) {
+          const value=status.sensors[key];
+          state.sensors[key]=typeof value==='number'&&Number.isFinite(value)?normalizeSensorValue(key,value):null;
+        }
+        state.sensors.soilTwo=null;
+        state.sensors.updatedAt=Date.now();
+        demoDataActive=false;
+        gsLightScale=Number.isFinite(status.light_full_scale_lux)?status.light_full_scale_lux:null;
+        for(const key of Object.keys(DEVICE_META)) {
+          const value=status.outputs[key];
+          gsStatusOutputs[key]=typeof value==='boolean'?value:null;
+          state.controls[key]=value===true;
+          const pending=gsPending.get(key);
+          if(pending&&(value===pending.value||Date.now()-pending.t>5000))gsPending.delete(key);
+        }
+        webPumpOn=state.controls.pump;
+        if(!state.controls.pump && autoPumpStarted && !gsPending.has('pump')){autoPumpStarted=false;window.clearTimeout(autoPumpTimer);autoPumpTimer=null;}
+        if(status.thresholds && !(document.activeElement?.matches('input[type=range]') && Date.now() - gsLastThresholdEdit < 3000)) {
+          for(const key of THRESHOLD_KEYS) if(Number.isFinite(status.thresholds[key]))state.thresholds[key]=normalizeThreshold(key,status.thresholds[key]);
+          syncThresholdBounds(state.thresholds);hydrateThresholdInputs();
+        }
+        if(!status.manual_mode){state.controls.autoLight=state.controls.autoPump=state.controls.autoFan=false;}
+        handleIrrigationStatus(message);
+        updateCameraResult(status.camera);
+        window.dispatchEvent(new CustomEvent('greensync:monitor-snapshot',{detail:status}));
+        appendHistoryPoint(); evaluateSensorAlerts(); saveState();
+        renderSensorCards(); renderControls(); renderMode(); renderAutomation(); drawEnvironmentChart(); gsAvailability();
+        if(status.error)addAlertThrottled('gs-device-error-'+status.error,'YOLO UNO',String(status.error),'warning','fa-triangle-exclamation',15000);
+        if(first || !status.clock_ready)publishChannel('clock',Math.floor(Date.now()/1000));
+        runFrontendAutomation('sensor');
+      }
+    
+      function publishChannel(channel, payload) {
+        if (!state.config.configured || !REGISTRY[channel] || !Config.active(state.config, channel) || !mqttClient || !mqttConnected || !mqttSubscribed) return false;
+        if(channel !== 'presence' && !gsReady()) return false;
+        const message=channel==='presence'?String(payload):`GS1:${gsBoot}:${String(payload)}`;
+        const client=mqttClient, generation=mqttGeneration;
+        Config.topics(state.config,channel).forEach(topic=>client.publish(topic,message,{qos:0,retain:false},error=>{
+          if(client!==mqttClient||generation!==mqttGeneration)return;
+          if(error)addAlert('MQTT',`Không gửi được ${topic}: ${error.message}`,'danger','fa-triangle-exclamation');
+        }));
+        return true;
+      }
+    
+      function flushPendingMessages() {
+        const messages = pendingMessages.slice();
+        pendingMessages = [];
+        messages.filter((item) => item.generation === mqttGeneration).forEach((item) => publishChannel(item.channel, item.message));
+      }
+    
+      function irrigationStatus(text) {
+        document.getElementById('irrigationStatus').textContent = text;
+      }
+    
+      function markIrrigationDirty() {
+        irrigationDirty = true;
+        irrigationStatus('Có thay đổi chưa lưu xuống YOLO UNO.');
+      }
+    
+      function renderIrrigation() {
+        const config = state.irrigation;
+        document.querySelectorAll('[data-irrigation-mode]').forEach((button) => {
+          button.setAttribute('aria-pressed', String(button.dataset.irrigationMode === config.mode));
+        });
+        document.querySelectorAll('[data-irrigation-day]').forEach((button) => {
+          const selected = button.dataset.irrigationDay === 'all' ? config.days.length === 7 : config.days.includes(Number(button.dataset.irrigationDay));
+          button.setAttribute('aria-pressed', String(selected));
+        });
+        const scheduled = config.mode === 'schedule';
+        document.getElementById('irrigationScheduleFields').hidden = !scheduled;
+        document.getElementById('irrigationMoistureHint').hidden = scheduled;
+        const container = document.getElementById('irrigationSlots');
+        container.replaceChildren();
+        config.slots.forEach((slot, index) => {
+          const row = document.createElement('div');
+          row.className = 'irrigation-slot';
+          const timeLabel = document.createElement('label');
+          timeLabel.textContent = `Giờ tưới ${index + 1}`;
+          const time = document.createElement('input');
+          time.type = 'time';
+          time.required = scheduled;
+          time.disabled = !scheduled;
+          time.value = slot.time;
+          time.addEventListener('input', () => { slot.time = time.value; markIrrigationDirty(); });
+          timeLabel.append(time);
+          const secondsLabel = document.createElement('label');
+          secondsLabel.textContent = 'Thời gian (giây)';
+          const seconds = document.createElement('input');
+          seconds.type = 'number';
+          seconds.min = '1';
+          seconds.max = '60';
+          seconds.step = '1';
+          seconds.required = scheduled;
+          seconds.disabled = !scheduled;
+          seconds.value = slot.seconds;
+          seconds.addEventListener('input', () => { slot.seconds = Number(seconds.value); markIrrigationDirty(); });
+          secondsLabel.append(seconds);
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.textContent = 'Xóa';
+          remove.setAttribute('aria-label', `Xóa mốc tưới ${index + 1}`);
+          remove.addEventListener('click', () => {
+            config.slots.splice(index, 1);
+            markIrrigationDirty();
+            renderIrrigation();
+          });
+          row.append(timeLabel, secondsLabel, remove);
+          container.append(row);
+        });
+        document.getElementById('addIrrigationSlot').disabled = config.slots.length >= 32;
+      }
+    
+      function bindIrrigation() {
+        renderIrrigation();
+        renderEspIrrigationMode();
+        document.querySelectorAll('[data-irrigation-mode]').forEach((button) => {
+          button.addEventListener('click', () => {
+            state.irrigation.mode = button.dataset.irrigationMode;
+            markIrrigationDirty();
+            renderIrrigation();
+          });
+        });
+        document.querySelectorAll('[data-irrigation-day]').forEach((button) => {
+          button.addEventListener('click', () => {
+            const day = button.dataset.irrigationDay;
+            const days = state.irrigation.days;
+            state.irrigation.days = day === 'all' ? [0, 1, 2, 3, 4, 5, 6]
+              : days.includes(Number(day)) ? days.filter((item) => item !== Number(day)) : [...days, Number(day)].sort();
+            markIrrigationDirty();
+            renderIrrigation();
+          });
+        });
+        document.getElementById('addIrrigationSlot').addEventListener('click', () => {
+          if (state.irrigation.slots.length >= 32) return;
+          state.irrigation.slots.push({ time: '', seconds: state.thresholds.pumpDuration });
+          markIrrigationDirty();
+          renderIrrigation();
+          document.querySelector('.irrigation-slot:last-child input').focus();
+        });
+        document.getElementById('activateEspIrrigation').addEventListener('click', () => {
+          setIotMode(false, { source: 'user' });
+        });
+        document.getElementById('irrigationForm').addEventListener('submit', (event) => {
+          event.preventDefault();
+          if (!state.config.features.irrigation || !gsReady()) {irrigationStatus('Chưa xác nhận YOLO UNO; không gửi lịch tưới.');return;}
+          const config = state.irrigation;
+          const times = config.slots.map((slot) => slot.time);
+          if (!config.days.length) { irrigationStatus('Chọn ít nhất một ngày tưới.'); return; }
+          if (config.mode === 'schedule' && !config.slots.length) { irrigationStatus('Thêm ít nhất một mốc giờ.'); return; }
+          if (times.some((time) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) || new Set(times).size !== times.length) {
+            irrigationStatus('Mỗi mốc cần giờ hợp lệ và không trùng nhau.'); return;
+          }
+          if (config.slots.some((slot) => !Number.isInteger(slot.seconds) || slot.seconds < 1 || slot.seconds > 60)) {
+            irrigationStatus('Thời gian mỗi mốc cần từ 1 đến 60 giây (giới hạn thử nghiệm).'); return;
+          }
+          irrigationPending = JSON.stringify(config);
+          saveState();
+          irrigationStatus(mqttConnected ? 'Đang gửi, chờ YOLO UNO xác nhận…' : 'Đang chờ kết nối MQTT để gửi cấu hình…');
+          publishChannel('irrigation', irrigationPending);
+          publishChannel('clock', Math.floor(Date.now() / 1000));
+          window.clearTimeout(irrigationAckTimer);
+          irrigationAckTimer = window.setTimeout(() => {
+            if (irrigationPending) irrigationStatus('Chưa có xác nhận từ YOLO UNO. Kiểm tra kết nối và nạp chương trình YOLO UNO mới, rồi lưu lại.');
+          }, 15000);
+        });
+      }
+    
+      function handleIrrigationStatus(message) {
+        try {
+          const status = JSON.parse(message);
+          const config = status.config;
+          if (!Config.validIrrigation(config)) return;
+          if (typeof status.manual_mode === 'boolean') {
+            espConfirmedManualMode = status.manual_mode;
+            espIrrigationConfig = config;
+            espClockReady = status.clock_ready === true;
+            state.controls.iotMode = status.manual_mode;
+            saveState();
+            renderMode();
+            if (!status.manual_mode || espActivationState !== 'pending') {
+              window.clearTimeout(espActivationTimer);
+              espActivationState = 'idle';
+            }
+            renderEspIrrigationMode();
+          }
+          if (status.error) { irrigationStatus(`YOLO UNO chưa lưu được: ${status.error}`); return; }
+          const matchesPending = irrigationPending && sameIrrigation(config, JSON.parse(irrigationPending));
+          if (irrigationPending && !matchesPending) return;
+          if (matchesPending) {
+            window.clearTimeout(irrigationAckTimer);
+            irrigationPending = null;
+            // Preserve any new edits made while waiting for the previous save.
+            irrigationDirty = !sameIrrigation(state.irrigation, config);
+          }
+          if (irrigationDirty) {
+            irrigationStatus(matchesPending ? 'YOLO UNO đã lưu cấu hình vừa gửi. Bạn còn thay đổi mới chưa lưu.' : 'Có thay đổi chưa lưu xuống YOLO UNO.');
+            return;
+          }
+          const changed = !sameIrrigation(state.irrigation,config);
+          state.irrigation = config;
+          saveState();
+          if(changed)renderIrrigation();
+          const clock = config.mode === 'schedule' && !status.clock_ready ? ' Đang chờ đồng bộ giờ từ Internet hoặc web; lịch chưa chạy.' : '';
+          irrigationStatus(`YOLO UNO đã xác nhận cấu hình.${clock} Chạy khi chọn “YOLO UNO tự động”.`);
+        } catch (error) {
+          // Ignore malformed status messages.
+        }
+      }
+    
+      function sameIrrigation(left, right) {
+        const canonical = (config) => JSON.stringify({ mode: config.mode, days: [...config.days].sort(), slots: [...config.slots].sort((a, b) => a.time.localeCompare(b.time)).map((slot) => ({ time: slot.time, seconds: slot.seconds })) });
+        return canonical(left) === canonical(right);
+      }
+    
+      function renderEspIrrigationMode() {
+        const button = document.getElementById('activateEspIrrigation');
+        const status = document.getElementById('espIrrigationModeStatus');
+        if (!state.config.features.irrigation) {
+          button.disabled = true;
+          button.textContent = 'Bật YOLO UNO tự động';
+          button.classList.remove('is-confirmed');
+          button.setAttribute('aria-busy', 'false');
+          status.dataset.state = 'idle';
+          status.textContent = 'Bật hỗ trợ lịch tưới trong cài đặt khi Scratch có xử lý cấu hình, phản hồi và đồng bộ giờ.';
+          return;
+        }
+        const pending = espActivationState === 'pending';
+        const active = espConfirmedManualMode === false && !pending;
+        button.disabled = !gsReady() || pending || active;
+        button.setAttribute('aria-busy', String(pending));
+        button.classList.toggle('is-confirmed', active);
+        button.textContent = pending ? 'Đang bật…' : active ? '✓ YOLO UNO tự động đã bật' : espActivationState === 'timeout' ? 'Thử bật YOLO UNO tự động' : 'Bật YOLO UNO tự động';
+        status.dataset.state = pending ? 'pending' : active ? 'active' : espActivationState;
+        if (pending) {
+          status.textContent = mqttConnected ? 'Đã gửi yêu cầu bật tự động. Đang chờ YOLO UNO xác nhận…' : 'Đang chờ kết nối MQTT để gửi yêu cầu bật tự động…';
+        } else if (active) {
+          status.textContent = espIrrigationConfig?.mode === 'schedule'
+            ? espClockReady ? 'YOLO UNO đã bật tự động, chờ đến giờ tưới trong lịch đã lưu. Bạn có thể đóng web.' : 'YOLO UNO đã bật tự động. Đang chờ đồng bộ giờ để chạy lịch.'
+            : 'YOLO UNO đã bật tự động, tưới khi độ ẩm đất chạm ngưỡng. Bạn có thể đóng web.';
+        } else if (espActivationState === 'timeout') {
+          status.textContent = 'Chưa nhận được xác nhận từ YOLO UNO. Kiểm tra kết nối, nạp chương trình YOLO UNO mới rồi thử lại.';
+        } else {
+          status.textContent = espConfirmedManualMode === true ? 'YOLO UNO đang ở chế độ thủ công. Bật YOLO UNO tự động để chạy cách tưới đã lưu.' : 'Chưa có xác nhận chế độ từ YOLO UNO.';
+        }
+      }
+    
+      function invalidateEspModeConfirmation() {
+        espConfirmedManualMode = null;
+        renderEspIrrigationMode();
+      }
+    
+      function publishRuleParameters(key) {
+        if (REGISTRY[key]?.type !== 'threshold') return;
+        publishChannel(key, normalizeThreshold(key, state.thresholds[key]));
+      }
+    
+      function updateThresholdFromMqtt(key, value) {
+        const number = parseNumericValue(value);
+        if (!Number.isFinite(number)) return;
+        state.thresholds[key] = normalizeThreshold(key, number);
+        syncThresholdBounds(state.thresholds);
+        hydrateThresholdInputs();
+        saveState();
+        renderThresholdLabels();
+        renderSensorCards();
+        runFrontendAutomation('threshold');
+      }
+    
+      function sendSmartFarmSyncRequest() {
+        if (mqttClient && mqttConnected && mqttSubscribed) publishPresenceMessage('GS1:HELLO:'+gsNonce);
+      }
+    
+      function startSmartFarmHeartbeat() {
+        stopSmartFarmHeartbeat();
+        sendSmartFarmHeartbeat();
+        smartFarmHeartbeatTimer = window.setInterval(sendSmartFarmHeartbeat, SMART_FARM_HEARTBEAT_MS);
+      }
+    
+      function stopSmartFarmHeartbeat() {
+        if (!smartFarmHeartbeatTimer) return;
+        window.clearInterval(smartFarmHeartbeatTimer);
+        smartFarmHeartbeatTimer = null;
+      }
+    
+      function sendSmartFarmHeartbeat() {
+        if (!mqttClient || !mqttConnected || !mqttSubscribed) return;
+        checkSmartFarmTimeout();
+        publishPresenceMessage('GS1:HELLO:'+gsNonce);
+      }
+    
+      function checkMqttConnectionHealth() {
+        if (!state.config.configured) return;
+        if(!mqttClient){connectMqtt();return;}
+        if(!mqttClient.connected){
+          cameraResult = Vision.normalize({status:"no_data"}); renderCamera();
+          mqttConnected=false; mqttSubscribed=false; smartFarmConnected=false;
+          gsAvailability(); setMqttStatus('MQTT ngắt kết nối','error'); return;
+        }
+        checkSmartFarmTimeout();
+        gsAvailability();
+      }
+    
+      function publishPresenceMessage(payload) {
+        if (!mqttClient || !mqttConnected || !mqttSubscribed) return;
+        publishChannel('presence', payload);
+      }
+    
+      function handleSmartFarmPresence(message) {
+        const parts=String(message).split(':');
+        if(parts.length!==4||parts[0]!=='GS1'||parts[1]!=='READY'||parts[2]!==gsNonce||! /^[0-9a-f]{16}$/.test(parts[3]))return;
+        if(gsBoot && gsBoot!==parts[3]) { gsReset(); return; }
+        gsBoot=parts[3]; gsLastProof=Date.now();
+      }
+    
+      function markSmartFarmOnline() {
+        const wasConnected=smartFarmConnected;
+        smartFarmConnected=true; smartFarmLastSeenAt=Date.now();
+        setMqttStatus('YOLO UNO GS1 trực tuyến','online');
+        if(!wasConnected)addAlertThrottled('gs-online','GreenSync','Đã nhận trạng thái GS1 từ YOLO UNO.','info','fa-wifi',30000);
+      }
+    
+      function checkSmartFarmTimeout() {
+        if(!gsReady()){
+          cameraResult = Vision.normalize({status:"no_data"}); renderCamera();
+          if(smartFarmConnected){smartFarmConnected=false;gsReset();}
+          setMqttStatus('MQTT OK - chờ YOLO UNO GS1','warning');
+          gsAvailability();
+        }
+      }
+    
+      function setMqttStatus(label, tone) {
+        if (elements.mqttConnectionStatus) {
+          elements.mqttConnectionStatus.textContent = label;
+        }
+    
+        if (elements.mqttStatusChip) {
+          elements.mqttStatusChip.classList.toggle('is-online', tone === 'online');
+          elements.mqttStatusChip.classList.toggle('is-warning', tone === 'warning');
+          elements.mqttStatusChip.classList.toggle('is-error', tone === 'error');
+        }
+    
+        updateMqttDetail(label);
+      }
+    
+      function updateMqttDetail(label = '') {
+        if (!elements.mqttDetail) return;
+        const base = Config.baseTopic(state.config) || '(topic đầy đủ)';
+        const prefix = label ? `${label} - ` : '';
+        const farmSeen = smartFarmLastSeenAt ? ` - Nhận dữ liệu lúc ${formatTime(smartFarmLastSeenAt)}` : '';
+        elements.mqttDetail.textContent = `${prefix}${state.config.username || 'anonymous'} @ ${base}${farmSeen}`;
+      }
+    
+      function setIotMode(isIotMode, options = {}) {
+        if(!gsReady()){renderMode();return;}
+        const next=Boolean(isIotMode);
+        state.controls.autoLight=state.controls.autoPump=state.controls.autoFan=false;
+        window.clearTimeout(autoPumpTimer);autoPumpTimer=null;autoPumpStarted=false;
+        renderAutomation();
+        espConfirmedManualMode=null;
+        window.clearTimeout(espActivationTimer);
+        espActivationState=next?'idle':'pending';
+        renderEspIrrigationMode();
+        publishChannel('mode',next?'1':'0');
+        if(!next)espActivationTimer=window.setTimeout(()=>{if(espActivationState==='pending'){espActivationState='timeout';renderEspIrrigationMode();}},15000);
+        renderMode();
+      }
+    
+      function ensureIotMode(reason) {
+        if (state.controls.iotMode) return;
+        setIotMode(true, { source: 'auto' });
+        addAlert('Chế độ vận hành', `${reason} cần chế độ IoT thủ công.`, 'warning', 'fa-sliders');
+      }
+    
+      function setDevice(device, isOn, options = {}) {
+        const meta=DEVICE_META[device];if(!meta)return;
+        if(!gsReady() || !state.controls.iotMode || gsStatusOutputs[device]===null){renderControls();return;}
+        const next=Boolean(isOn), previous=gsPending.get(device);
+        if(previous && previous.value===next && Date.now()-previous.t<5000){renderControls();return;}
+        if(publishChannel(device,next?'1':'0')) gsPending.set(device,{value:next,t:Date.now()});
+        renderControls();
+      }
+    
+      function setAutomationFlag(key, isEnabled) {
+        if(!gsReady() || !state.controls.iotMode){renderAutomation();return;}
+        state.controls[key] = Boolean(isEnabled);
+        if (isEnabled) ensureIotMode('Tự động hóa web');
+        saveState();
+        renderAutomation();
+        addAlert('Tự động hóa', `${automationLabel(key)}: ${isEnabled ? 'bật' : 'tắt'}.`, 'info', 'fa-gears');
+        runFrontendAutomation('toggle');
+      }
+    
+      function runFrontendAutomation(source) {
+        if (!gsReady() || !state.controls.iotMode || demoDataActive) return;
+    
+        const sensors = state.sensors;
+        const thresholds = state.thresholds;
+        const soilAverage = getSoilAverage();
+    
+        if (state.controls.autoLight && Number.isFinite(sensors.light)) {
+          if (sensors.light <= thresholds.lightOn && !state.controls.light) {
+            setDevice('light', true, { source: 'auto' });
+          } else if (sensors.light >= thresholds.lightOff && state.controls.light) {
+            setDevice('light', false, { source: 'auto' });
+          }
+        }
+    
+        if (state.controls.autoFan && Number.isFinite(sensors.temperature)) {
+          if (sensors.temperature >= thresholds.fanOn && !state.controls.fan) {
+            setDevice('fan', true, { source: 'auto' });
+          } else if (sensors.temperature <= thresholds.fanOff && state.controls.fan) {
+            setDevice('fan', false, { source: 'auto' });
+          }
+        }
+    
+        if (state.controls.autoPump && Number.isFinite(soilAverage)) {
+          const now = Date.now();
+          if (soilAverage <= thresholds.soilDry && !state.controls.pump && now - lastPumpCycleAt >= PUMP_COOLDOWN_MS) {
+            autoPumpStarted = true;
+            lastPumpCycleAt = now;
+            setDevice('pump', true, { source: 'auto' });
+    
+            if (autoPumpTimer) window.clearTimeout(autoPumpTimer);
+            autoPumpTimer = window.setTimeout(() => {
+              if (autoPumpStarted) {
+                setDevice('pump', false, { source: 'auto' });
+                autoPumpStarted = false;
+              }
+              autoPumpTimer = null;
+            }, clamp(thresholds.pumpDuration, 1, 60) * 1000);
+          }
+    
+          if (source !== 'timer' && autoPumpStarted && soilAverage >= thresholds.soilDry + 12) {
+            stopAutoPumpCycle();
+          }
+        }
+      }
+    
+      function stopAutoPumpCycle() {
+        if (autoPumpTimer) {
+          window.clearTimeout(autoPumpTimer);
+          autoPumpTimer = null;
+        }
+    
+        if (autoPumpStarted && state.controls.pump) {
+          setDevice('pump', false, { source: 'auto' });
+        }
+    
+        autoPumpStarted = false;
+      }
+    
+      function updateSensor(name, value, options = {}) {
+        if (!Number.isFinite(value)) return;
+    
+        if (options.source === 'mqtt') demoDataActive = false;
+        state.sensors[name] = normalizeSensorValue(name, value);
+        state.sensors.updatedAt = Date.now();
+        appendHistoryPoint();
+        evaluateSensorAlerts();
+        saveState();
+        renderSensorCards();
+        drawEnvironmentChart();
+    
+        if (options.source === 'mqtt') {
+          updateMqttDetail('Đã nhận dữ liệu');
+        }
+    
+        runFrontendAutomation('sensor');
+      }
+    
+      function evaluateSensorAlerts() {
+        const sensors = state.sensors;
+        const thresholds = state.thresholds;
+        const soilAverage = getSoilAverage();
+    
+        if (Number.isFinite(sensors.temperature) && sensors.temperature >= thresholds.fanOn) {
+          addAlertThrottled('temp-high', 'Nhiệt độ cao', `Đang ở ${formatNumber(sensors.temperature, 1)}°C.`, 'warning', 'fa-temperature-high');
+        }
+    
+        if (Number.isFinite(sensors.light) && sensors.light <= thresholds.lightOn) {
+          addAlertThrottled('light-low', 'Thiếu ánh sáng', `Cường độ còn ${formatNumber(sensors.light, 0)}%.`, 'warning', 'fa-sun');
+        }
+    
+        if (Number.isFinite(soilAverage) && soilAverage <= thresholds.soilDry) {
+          addAlertThrottled('soil-dry', 'Đất khô', `Độ ẩm đất trung bình ${formatNumber(soilAverage, 0)}%.`, 'warning', 'fa-seedling');
+        }
+      }
+    
+      function appendHistoryPoint() {
+        const point = {
+          t: Date.now(),
+          temperature: state.sensors.temperature,
+          humidity: state.sensors.humidity,
+          light: state.sensors.light,
+          soilAverage: getSoilAverage(),
+        };
+    
+        const latest = state.history[state.history.length - 1];
+        if (latest && point.t - latest.t < 8000) {
+          Object.assign(latest, point);
+        } else {
+          state.history.push(point);
+          state.history = state.history.slice(-HISTORY_LIMIT);
+        }
+      }
+    
+      function renderAll() {
+        renderSensorCards();
+        renderControls();
+        renderMode();
+        renderAutomation();
+        renderThresholdLabels();
+        renderCamera();
+        renderAlertDateControls();
+        renderAlerts();
+        drawEnvironmentChart();
+        updateMqttDetail();
+      }
+    
+      function renderSensorCards() {
+        const sensors = state.sensors;
+        const soilAverage = getSoilAverage();
+    
+        renderMetric({
+          key: 'temperature',
+          valueElement: 'temperatureValue',
+          gaugeElement: 'temperatureGauge',
+          statusElement: 'temperatureStatus',
+          value: sensors.temperature,
+          unit: '°C',
+          decimals: 1,
+          gauge: Number.isFinite(sensors.temperature) ? clamp(((sensors.temperature - 10) / 35) * 100, 0, 100) : 0,
+          status: getTemperatureStatus(sensors.temperature),
+        });
+    
+        renderMetric({
+          key: 'humidity',
+          valueElement: 'humidityValue',
+          gaugeElement: 'humidityGauge',
+          statusElement: 'humidityStatus',
+          value: sensors.humidity,
+          unit: '%',
+          decimals: 0,
+          gauge: sensors.humidity,
+          status: getHumidityStatus(sensors.humidity),
+        });
+    
+        renderMetric({
+          key: 'light',
+          valueElement: 'lightValue',
+          gaugeElement: 'lightGauge',
+          statusElement: 'lightStatus',
+          value: sensors.light,
+          unit: '%',
+          decimals: 0,
+          gauge: sensors.light,
+          status: getLightStatus(sensors.light),
+        });
+    
+        renderMetric({
+          key: 'soil',
+          valueElement: 'soilAverageValue',
+          gaugeElement: 'soilGauge',
+          statusElement: 'soilStatus',
+          value: soilAverage,
+          unit: '%',
+          decimals: 0,
+          gauge: soilAverage,
+          status: getSoilStatus(soilAverage),
+        });
+    
+        setText('soilConditionValue', Number.isFinite(soilAverage)
+          ? `${formatNumber(soilAverage, 0)}% · ${getSoilStatus(soilAverage).label}` : 'Chưa có dữ liệu');
+        setText('soilOneValue', Number.isFinite(sensors.soilOne) ? `${formatNumber(sensors.soilOne, 0)}%` : '--%');
+        setText('soilTwoValue', 'Không lắp');
+        setText('co2PpmValue', Number.isFinite(sensors.co2Ppm)?`${formatNumber(sensors.co2Ppm,0)} ppm`:'-- ppm');
+        setText('co2PpmStatus', Number.isFinite(sensors.co2Ppm)?'ACD1100 · dữ liệu đo':'Chưa có dữ liệu ACD1100');
+        setText('lightLuxValue', Number.isFinite(sensors.lightLux)?`${formatNumber(sensors.lightLux,1)} lux`:'-- lux');
+        setText('lightLuxStatus', gsLightScale?`Chỉ số % quy đổi: ${gsLightScale} lux = 100% (tham chiếu)`:'VEML6040: chờ dữ liệu');
+        setText('lastUpdatedValue', sensors.updatedAt ? formatRelativeTime(sensors.updatedAt) : '--');
+        setText('cropConditionValue', getCropCondition());
+      }
+    
+      function renderMetric(config) {
+        const valueElement = elements[config.valueElement];
+        const gaugeElement = elements[config.gaugeElement];
+        const statusElement = elements[config.statusElement];
+        const card = document.querySelector(`[data-metric="${config.key}"]`);
+    
+        if (valueElement) {
+          valueElement.innerHTML = Number.isFinite(config.value)
+            ? `${formatNumber(config.value, config.decimals)}<span>${config.unit}</span>`
+            : `--<span>${config.unit}</span>`;
+        }
+    
+        if (gaugeElement) {
+          gaugeElement.style.width = `${clamp(config.gauge || 0, 0, 100)}%`;
+        }
+    
+        if (statusElement) {
+          statusElement.textContent = config.status.label;
+        }
+    
+        if (card) {
+          card.classList.remove('is-good', 'is-watch', 'is-alert');
+          card.classList.add(`is-${config.status.tone}`);
+        }
+      }
+    
+      function renderMode() {
+        elements.modeEspAuto?.classList.toggle('is-active', !state.controls.iotMode);
+        elements.modeIotManual?.classList.toggle('is-active', state.controls.iotMode);
+      }
+    
+      function renderControls() {
+        Object.entries(DEVICE_META).forEach(([device, meta]) => {
+          const isOn = Boolean(state.controls[device]);
+          const toggle = elements[meta.toggleId];
+          const status = elements[meta.statusId];
+          const row = document.querySelector(meta.rowSelector);
+    
+          if (toggle && toggle.checked !== isOn) toggle.checked = isOn;
+          const pending = gsPending.get(device);
+          if (status) status.textContent = !gsReady()||gsStatusOutputs[device]===null ? 'Chưa xác nhận' : pending&&Date.now()-pending.t<5000?'Chờ phản hồi…':isOn?'Bật':'Tắt';
+          if(toggle)toggle.disabled=!gsReady()||!state.controls.iotMode||gsStatusOutputs[device]===null;
+          row?.classList.toggle('is-on', isOn);
+        });
+      }
+    
+      function renderAutomation() {
+        setChecked('autoLightToggle', state.controls.autoLight);
+        setChecked('autoPumpToggle', state.controls.autoPump);
+        setChecked('autoFanToggle', state.controls.autoFan);
+      }
+    
+      function renderThresholdLabels() {
+        setText('lightOnThresholdValue', `${state.thresholds.lightOn}%`);
+        setText('lightOffThresholdValue', `${state.thresholds.lightOff}%`);
+        setText('soilDryThresholdValue', `${state.thresholds.soilDry}%`);
+        setText('fanOnThresholdValue', `${state.thresholds.fanOn}°C`);
+        setText('fanOffThresholdValue', `${state.thresholds.fanOff}°C`);
+      }
+    
+      function updateCameraResult(raw) {
+        // Legacy UART carries one fixed label; dynamic AI results and alerts come only from the configured model.
+        cameraResult = Vision.normalize(raw);
+        renderCamera();
+      }
+    
+      function renderCamera() {
+        const url = Vision.streamUrl(state.cameraUrl) || '';
+        for (const id of ['cameraOpenStream','cameraOpenPage']) {
+          const link = document.getElementById(id);
+          if (!link) continue;
+          if (url) { link.href = id==='cameraOpenStream'?url:new URL(url).origin+'/'; link.removeAttribute('aria-disabled'); link.tabIndex=0; }
+          else { link.removeAttribute('href'); link.setAttribute('aria-disabled','true'); link.tabIndex=-1; }
+        }
+        setText('cameraStatus', url?'Đã đặt IP':'Chưa đặt IP');
+        setText('cameraIpText',url || 'Nhập IP camera để mở video trực tiếp.');
+        if (window.GreenSyncMonitor?.renderVision()) return;
+        setText('aiVisionState','Chưa tải được bộ giám sát AI');
+        setText('aiVisionConfidence','—');
+        const panel=document.getElementById('aiVisionPanel');if(panel)panel.dataset.status='no_data';
+      }
+    
+      function renderAlertDateControls() {
+        const dateKey = getSelectedAlertDateKey();
+        const todayKey = getDateKey();
+        const dayAlerts = getAlertsForDate(dateKey);
+    
+        setInputValue('alertDateInput', dateKey);
+        if (elements.alertDateInput) {
+          elements.alertDateInput.max = todayKey;
+        }
+    
+        if (elements.alertTodayButton) {
+          elements.alertTodayButton.disabled = dateKey === todayKey;
+          elements.alertTodayButton.title = `${dayAlerts.length} sự kiện trong ngày đang xem`;
+        }
+    
+        if (elements.alertNextDayButton) {
+          elements.alertNextDayButton.disabled = dateKey >= todayKey;
+        }
+      }
+    
+      function renderAlerts() {
+        if (!elements.alertsList) return;
+    
+        state.alerts = getAlertsForDate(getSelectedAlertDateKey());
+        renderAlertDateControls();
+    
+        if (!state.alerts.length) {
+          elements.alertsList.innerHTML = '<div class="alert-empty">Không có cảnh báo trong ngày này</div>';
+          return;
+        }
+    
+        elements.alertsList.innerHTML = state.alerts.map((alert) => {
+          const alertDateKey = getDateKey(new Date(normalizeTimestamp(alert.t)));
+          const ageText = alertDateKey === getDateKey() ? ` · ${formatRelativeTime(alert.t)}` : '';
+    
+          return `
+            <article class="alert-item" data-level="${escapeHtml(alert.level)}">
+              <div class="alert-item__icon"><i class="fa-solid ${escapeHtml(alert.icon)}"></i></div>
+              <div>
+                <h3>${escapeHtml(alert.title)}</h3>
+                <p>${escapeHtml(formatAlertTimestamp(alert.t))} · ${escapeHtml(alert.message)}${escapeHtml(ageText)}</p>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    
+      function drawEnvironmentChart() {
+        const canvas = elements.environmentChart;
+        if (!canvas) return;
+    
+        const rect = canvas.getBoundingClientRect();
+        const width = Math.max(320, Math.floor(rect.width || canvas.clientWidth || 640));
+        const height = Math.max(210, Math.floor(rect.height || 210));
+        const dpr = window.devicePixelRatio || 1;
+    
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+    
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, width, height);
+    
+        const padding = { top: 20, right: 18, bottom: 30, left: 36 };
+        const chartWidth = width - padding.left - padding.right;
+        const chartHeight = height - padding.top - padding.bottom;
+    
+        ctx.fillStyle = '#fbfdfc';
+        ctx.fillRect(0, 0, width, height);
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.font = '11px Inter, sans-serif';
+        ctx.fillStyle = '#64748b';
+    
+        for (let i = 0; i <= 4; i += 1) {
+          const y = padding.top + (chartHeight / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(padding.left, y);
+          ctx.lineTo(width - padding.right, y);
+          ctx.stroke();
+          ctx.fillText(`${100 - i * 25}`, 8, y + 4);
+        }
+    
+        const points = state.history.filter((point) => point && Number.isFinite(point.t)).slice(-HISTORY_LIMIT);
+        if (!points.length) {
+          ctx.fillStyle = '#64748b';
+          ctx.font = '700 13px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('Chưa có dữ liệu biểu đồ', width / 2, height / 2);
+          ctx.textAlign = 'left';
+          return;
+        }
+    
+        const xForIndex = (index) => {
+          if (points.length === 1) return padding.left + chartWidth / 2;
+          return padding.left + (chartWidth / (points.length - 1)) * index;
+        };
+    
+        const yForValue = (value) => padding.top + chartHeight - (clamp(value, 0, 100) / 100) * chartHeight;
+    
+        CHART_SERIES.forEach((series) => {
+          ctx.strokeStyle = series.color;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          let hasStarted = false;
+    
+          points.forEach((point, index) => {
+            const raw = point[series.key];
+            if (!Number.isFinite(raw)) return;
+    
+            const x = xForIndex(index);
+            const y = yForValue(series.normalize(raw));
+            if (!hasStarted) {
+              ctx.moveTo(x, y);
+              hasStarted = true;
+            } else {
+              ctx.lineTo(x, y);
+            }
+          });
+    
+          if (hasStarted) ctx.stroke();
+        });
+    
+        const first = new Date(points[0].t);
+        const last = new Date(points[points.length - 1].t);
+        ctx.fillStyle = '#64748b';
+        ctx.font = '11px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(formatTime(first), padding.left, height - 10);
+        ctx.textAlign = 'right';
+        ctx.fillText(formatTime(last), width - padding.right, height - 10);
+        ctx.textAlign = 'left';
+      }
+    
+      function addAlert(title, message, level = 'info', icon = 'fa-circle-info') {
+        const alert = {
+          title,
+          message,
+          level,
+          icon,
+          t: Date.now(),
+        };
+        const dateKey = getDateKey(new Date(alert.t));
+        const dayAlerts = [alert, ...getAlertsForDate(dateKey)].slice(0, ALERT_LIMIT);
+    
+        state.alertsByDate[dateKey] = dayAlerts;
+        if (getSelectedAlertDateKey() === dateKey) {
+          state.alerts = dayAlerts;
+        }
+    
+        saveState();
+        renderAlerts();
+        window.dispatchEvent(new CustomEvent('agrinova:alert', { detail: { ...alert, id: `local-${alert.t}-${Math.random().toString(16).slice(2)}` } }));
+      }
+    
+      function addAlertThrottled(key, title, message, level = 'info', icon = 'fa-circle-info', cooldown = SENSOR_ALERT_COOLDOWN_MS) {
+        const now = Date.now();
+        const last = alertThrottle.get(key) || 0;
+        if (now - last < cooldown) return;
+        alertThrottle.set(key, now);
+        addAlert(title, message, level, icon);
+      }
+    
+      function simulateSensorData() {
+        if (mqttConnected || mqttClient) {
+          notifySettings('Không tạo dữ liệu demo khi website đang kết nối MQTT. Ngắt kết nối thiết bị thật trước khi thử.', true);
+          return;
+        }
+        demoDataActive = true;
+        const previous = state.sensors;
+        const next = {
+          temperature: randomAround(Number.isFinite(previous.temperature) ? previous.temperature : 28, 2.8, 18, 38),
+          humidity: randomAround(Number.isFinite(previous.humidity) ? previous.humidity : 68, 8, 35, 95),
+          light: randomAround(Number.isFinite(previous.light) ? previous.light : 56, 18, 5, 100),
+          soilOne: randomAround(Number.isFinite(previous.soilOne) ? previous.soilOne : 58, 11, 15, 96),
+          soilTwo: randomAround(Number.isFinite(previous.soilTwo) ? previous.soilTwo : 61, 11, 15, 96),
+        };
+    
+        updateSensor('temperature', next.temperature);
+        updateSensor('humidity', next.humidity);
+        updateSensor('light', next.light);
+        updateSensor('soilOne', next.soilOne);
+        updateSensor('soilTwo', next.soilTwo);
+      }
+    
+      function loadState() {
+        let stored = null;
+        try {
+          const current = window.localStorage.getItem(STORAGE_KEY);
+          if (current) {
+            stored = JSON.parse(current);
+          } else {
+            const legacy = JSON.parse(window.localStorage.getItem(LEGACY_STORAGE_KEY) || 'null');
+            if (legacy && typeof legacy === 'object' && !Array.isArray(legacy)) {
+              stored = { ...legacy, config: Config.migrate(legacy) };
+              // Keep the legacy entry intact; the first successful save persists v2.
+            }
+          }
+        } catch (error) {
+          stored = null;
+          storageError = true;
+        }
+    
+        const next = deepMerge(DEFAULT_STATE, stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {});
+        for (const key of ['thresholds', 'controls', 'ui', 'irrigation']) {
+          if (!next[key] || typeof next[key] !== 'object' || Array.isArray(next[key])) next[key] = Config.clone(DEFAULT_STATE[key]);
+        }
+        if (!['moisture', 'schedule'].includes(next.irrigation.mode)
+          || !Array.isArray(next.irrigation.days) || !Array.isArray(next.irrigation.slots)
+          || next.irrigation.slots.some((slot) => !slot || typeof slot.time !== 'string' || !Number.isInteger(slot.seconds))) {
+          next.irrigation = Config.clone(DEFAULT_STATE.irrigation);
+        }
+        next.config = Config.normalize(next.config);
+        if (Object.keys(Config.validate(next.config)).length) next.config.configured = false;
+        next.history = Array.isArray(next.history)
+          ? next.history.filter((item) => item && Number.isFinite(item.t)).slice(-HISTORY_LIMIT)
+          : [];
+        const legacyAlerts = normalizeAlertItems(next.alerts);
+        next.alertsByDate = normalizeAlertsByDate(next.alertsByDate);
+        mergeAlertsIntoDateMap(next.alertsByDate, legacyAlerts);
+    
+        next.ui = next.ui && typeof next.ui === 'object' ? next.ui : {};
+        next.ui.alertDate = getDateKey();
+        next.alerts = getAlertsForDateFromMap(next.alertsByDate, next.ui.alertDate);
+    
+        Object.keys(next.thresholds).forEach((key) => {
+          next.thresholds[key] = normalizeThreshold(key, next.thresholds[key]);
+        });
+        syncThresholdBounds(next.thresholds);
+    
+        // Persisted readings and switch positions are not live board state.
+        next.sensors = Config.clone(DEFAULT_STATE.sensors);
+        next.controls.light = next.controls.pump = next.controls.fan = next.controls.ricePump = false;
+        next.controls.iotMode = false;
+        next.cameraUrl = Vision.streamUrl(next.cameraUrl) || '';
+        next.controls.autoLight=next.controls.autoPump=next.controls.autoFan=false;
+    
+        return next;
+      }
+    
+      function saveState() {
+        return persistState(state);
+      }
+    
+      function persistState(candidate) {
+        try {
+          const compactState = {
+            ...candidate,
+            history: candidate.history.slice(-HISTORY_LIMIT),
+            alerts: candidate.alerts.slice(0, ALERT_LIMIT),
+            alertsByDate: compactAlertsByDate(candidate.alertsByDate),
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(compactState));
+          return true;
+        } catch (error) {
+          notifySettings('Không lưu được trên trình duyệt. Kiểm tra quyền lưu trữ hoặc dung lượng bộ nhớ.', true);
+          return false;
+        }
+      }
+    
+      function setAlertDate(dateKey) {
+        state.ui = state.ui && typeof state.ui === 'object' ? state.ui : {};
+        const todayKey = getDateKey();
+        const normalized = normalizeDateKey(dateKey) || todayKey;
+        state.ui.alertDate = normalized > todayKey ? todayKey : normalized;
+        state.alerts = getAlertsForDate(state.ui.alertDate);
+        saveState();
+        renderAlerts();
+      }
+    
+      function getSelectedAlertDateKey() {
+        state.ui = state.ui && typeof state.ui === 'object' ? state.ui : {};
+        if (!normalizeDateKey(state.ui.alertDate)) {
+          state.ui.alertDate = getDateKey();
+        }
+        return state.ui.alertDate;
+      }
+    
+      function getAlertsForDate(dateKey) {
+        return getAlertsForDateFromMap(state.alertsByDate, dateKey);
+      }
+    
+      function getAlertsForDateFromMap(alertsByDate, dateKey) {
+        const key = normalizeDateKey(dateKey) || getDateKey();
+        const source = alertsByDate && typeof alertsByDate === 'object' ? alertsByDate[key] : [];
+        return normalizeAlertItems(source).slice(0, ALERT_LIMIT);
+      }
+    
+      function normalizeAlertItems(alerts) {
+        if (!Array.isArray(alerts)) return [];
+    
+        return alerts
+          .filter((alert) => alert && alert.title)
+          .map((alert) => ({
+            title: String(alert.title || 'Cảnh báo'),
+            message: String(alert.message || ''),
+            level: String(alert.level || 'info'),
+            icon: String(alert.icon || 'fa-circle-info'),
+            t: normalizeTimestamp(alert.t),
+          }))
+          .sort((a, b) => b.t - a.t)
+          .slice(0, ALERT_LIMIT);
+      }
+    
+      function normalizeAlertsByDate(alertsByDate) {
+        const output = {};
+        if (!alertsByDate || typeof alertsByDate !== 'object' || Array.isArray(alertsByDate)) return output;
+    
+        Object.entries(alertsByDate).forEach(([dateKey, alerts]) => {
+          const key = normalizeDateKey(dateKey);
+          if (!key) return;
+          output[key] = normalizeAlertItems(alerts).slice(0, ALERT_LIMIT);
+        });
+    
+        return output;
+      }
+    
+      function mergeAlertsIntoDateMap(alertsByDate, alerts) {
+        normalizeAlertItems(alerts).forEach((alert) => {
+          const dateKey = getDateKey(new Date(alert.t));
+          const current = Array.isArray(alertsByDate[dateKey]) ? alertsByDate[dateKey] : [];
+          const exists = current.some((item) => (
+            item.t === alert.t
+            && item.title === alert.title
+            && item.message === alert.message
+          ));
+          if (exists) return;
+          alertsByDate[dateKey] = normalizeAlertItems([alert, ...current]).slice(0, ALERT_LIMIT);
+        });
+      }
+    
+      function compactAlertsByDate(alertsByDate) {
+        return normalizeAlertsByDate(alertsByDate);
+      }
+    
+      function normalizeTimestamp(value) {
+        if (Number.isFinite(value)) return value;
+        const parsed = Date.parse(value);
+        return Number.isFinite(parsed) ? parsed : Date.now();
+      }
+    
+      function deepMerge(base, patch) {
+        const output = Config.clone(base);
+        if (!patch || typeof patch !== 'object') return output;
+    
+        Object.entries(patch).forEach(([key, value]) => {
+          if (['__proto__', 'constructor', 'prototype'].includes(key)) return;
+          if (Array.isArray(value)) {
+            output[key] = value.slice();
+          } else if (value && typeof value === 'object' && base[key] && typeof base[key] === 'object' && !Array.isArray(base[key])) {
+            output[key] = deepMerge(base[key], value);
+          } else {
+            output[key] = value;
+          }
+        });
+    
+        return output;
+      }
+    
+      function parseNumericValue(value) {
+        return Config.parseNumber(value);
+      }
+    
+      function parseBinary(value) {
+        const normalized = String(value ?? '').trim().toUpperCase();
+        if (['1', 'ON', 'TRUE', 'YES', 'BẬT', 'BAT'].includes(normalized)) return true;
+        if (['0', 'OFF', 'FALSE', 'NO', 'TẮT', 'TAT'].includes(normalized)) return false;
+        return null;
+      }
+    
+      function normalizeSensorValue(name, value) {
+        if (name === 'humidity' || name === 'light' || name === 'soilOne' || name === 'soilTwo') {
+          return clamp(value, 0, 100);
+        }
+    
+        if (name === 'temperature') {
+          return clamp(value, -20, 80);
+        }
+    
+        return value;
+      }
+    
+      function normalizeThreshold(key, value) {
+        const number = Number.parseFloat(value);
+        const fallback = DEFAULT_STATE.thresholds[key];
+        const next = Number.isFinite(number) ? number : fallback;
+    
+        if (key === 'pumpDuration') return Math.round(clamp(next, 1, 60));
+        if (key === 'fanOn') return Math.round(clamp(next, 15, 45));
+        if (key === 'fanOff') return Math.round(clamp(next, 10, 40));
+        return Math.round(clamp(next, 0, 100));
+      }
+    
+      function syncThresholdBounds(thresholds) {
+        if (thresholds.lightOff <= thresholds.lightOn) {
+          thresholds.lightOff = Math.min(100, thresholds.lightOn + 5);
+          if (thresholds.lightOff === thresholds.lightOn) {
+            thresholds.lightOn = Math.max(0, thresholds.lightOff - 5);
+          }
+        }
+    
+        if (thresholds.fanOff >= thresholds.fanOn) {
+          thresholds.fanOff = Math.max(10, thresholds.fanOn - 1);
+          if (thresholds.fanOff === thresholds.fanOn) {
+            thresholds.fanOn = Math.min(45, thresholds.fanOff + 1);
+          }
+        }
+      }
+    
+      function hydrateThresholdInputs() {
+        setInputValue('lightOnThreshold', state.thresholds.lightOn);
+        setInputValue('lightOffThreshold', state.thresholds.lightOff);
+        setInputValue('soilDryThreshold', state.thresholds.soilDry);
+        setInputValue('pumpDurationSeconds', state.thresholds.pumpDuration);
+        setInputValue('fanOnThreshold', state.thresholds.fanOn);
+        setInputValue('fanOffThreshold', state.thresholds.fanOff);
+        renderThresholdLabels();
+      }
+    
+      function normalizeNullableNumber(value) {
+        const number = Number.parseFloat(value);
+        return Number.isFinite(number) ? number : null;
+      }
+    
+      function getSoilAverage() {
+        const values = [state.sensors.soilOne].filter(Number.isFinite);
+        if (!values.length) return NaN;
+        return values.reduce((total, value) => total + value, 0) / values.length;
+      }
+    
+      function getTemperatureStatus(value) {
+        if (!Number.isFinite(value)) return { label: 'Chưa có dữ liệu', tone: 'watch' };
+        if (value >= state.thresholds.fanOn) return { label: 'Nhiệt độ cao', tone: 'alert' };
+        if (value <= state.thresholds.fanOff) return { label: 'Đang mát', tone: 'watch' };
+        return { label: 'Ổn định', tone: 'good' };
+      }
+    
+      function getHumidityStatus(value) {
+        if (!Number.isFinite(value)) return { label: 'Chưa có dữ liệu', tone: 'watch' };
+        if (value < 45) return { label: 'Không khí khô', tone: 'watch' };
+        if (value > 85) return { label: 'Độ ẩm cao', tone: 'watch' };
+        return { label: 'Phù hợp', tone: 'good' };
+      }
+    
+      function getLightStatus(value) {
+        if (!Number.isFinite(value)) return { label: 'Chưa có dữ liệu', tone: 'watch' };
+        if (value <= state.thresholds.lightOn) return { label: 'Thiếu sáng', tone: 'alert' };
+        if (value >= state.thresholds.lightOff) return { label: 'Ánh sáng mạnh', tone: 'good' };
+        return { label: 'Trung bình', tone: 'good' };
+      }
+    
+      function getSoilStatus(value) {
+        if (!Number.isFinite(value)) return { label: 'Chưa có dữ liệu', tone: 'watch' };
+        if (value <= state.thresholds.soilDry) return { label: 'Đất khô', tone: 'alert' };
+        if (value >= 82) return { label: 'Đất ẩm nhiều', tone: 'watch' };
+        return { label: 'Đủ ẩm', tone: 'good' };
+      }
+    
+      function getCropCondition() {
+        const temp = getTemperatureStatus(state.sensors.temperature);
+        const light = getLightStatus(state.sensors.light);
+        const soil = getSoilStatus(getSoilAverage());
+    
+        if (soil.tone === 'alert') return 'Cần tưới nước';
+        if (light.tone === 'alert') return 'Cần bổ sung ánh sáng';
+        if (temp.tone === 'alert') return 'Cần làm mát';
+        if (temp.label === 'Chưa có dữ liệu' && light.label === 'Chưa có dữ liệu' && soil.label === 'Chưa có dữ liệu') {
+          return 'Đang chờ dữ liệu';
+        }
+        return 'Ổn định';
+      }
+    
+      function getDeviceActionTitle(device, isOn) {
+        const action = isOn ? 'Bật' : 'Tắt';
+        const names = {
+          light: 'đèn trồng cây',
+          pump: 'máy bơm',
+          ricePump: 'máy bơm thuốc',
+          fan: 'quạt điều hòa',
+        };
+        return `${action} ${names[device] || 'thiết bị'}`;
+      }
+    
+      function getDeviceSourceLabel(source) {
+        if (source === 'auto') return 'tự động hóa web';
+        if (source === 'mqtt') return 'YOLO UNO/MQTT';
+        return 'IoT';
+      }
+    
+      function automationLabel(key) {
+        return {
+          autoLight: 'Đèn theo ánh sáng',
+          autoPump: 'Tưới theo độ ẩm đất',
+          autoFan: 'Quạt theo nhiệt độ',
+        }[key] || key;
+      }
+    
+      function randomAround(center, spread, min, max) {
+        return clamp(center + (Math.random() - 0.5) * spread * 2, min, max);
+      }
+    
+      function clamp(value, min, max) {
+        const number = Number.parseFloat(value);
+        if (!Number.isFinite(number)) return min;
+        return Math.min(max, Math.max(min, number));
+      }
+    
+      function formatNumber(value, decimals = 0) {
+        if (!Number.isFinite(value)) return '--';
+        return new Intl.NumberFormat('vi-VN', {
+          maximumFractionDigits: decimals,
+          minimumFractionDigits: decimals,
+        }).format(value);
+      }
+    
+      function formatTime(date) {
+        return new Intl.DateTimeFormat('vi-VN', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+        }).format(date);
+      }
+    
+      function formatAlertTimestamp(timestamp) {
+        const date = new Date(normalizeTimestamp(timestamp));
+        const prefix = getDateKey(date) === getDateKey()
+          ? 'Hôm nay'
+          : formatDateLabel(date);
+        return `${prefix} lúc ${formatTime(date)}`;
+      }
+    
+      function formatDateLabel(date) {
+        return new Intl.DateTimeFormat('vi-VN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+        }).format(date);
+      }
+    
+      function getDateKey(dateInput = new Date()) {
+        const date = dateInput instanceof Date ? dateInput : new Date(dateInput);
+        if (!Number.isFinite(date.getTime())) return getDateKey(new Date());
+    
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+      }
+    
+      function normalizeDateKey(value) {
+        const text = String(value || '').trim();
+        const match = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (match) {
+          const date = parseDateKey(text);
+          return Number.isFinite(date.getTime()) && getDateKey(date) === text ? text : '';
+        }
+    
+        const parsed = new Date(text);
+        return Number.isFinite(parsed.getTime()) ? getDateKey(parsed) : '';
+      }
+    
+      function parseDateKey(dateKey) {
+        const [year, month, day] = String(dateKey || '').split('-').map((part) => Number.parseInt(part, 10));
+        if (!year || !month || !day) return new Date(Number.NaN);
+        return new Date(year, month - 1, day);
+      }
+    
+      function shiftDateKey(dateKey, days) {
+        const date = parseDateKey(normalizeDateKey(dateKey) || getDateKey());
+        date.setDate(date.getDate() + days);
+        return getDateKey(date);
+      }
+    
+      function formatRelativeTime(timestamp) {
+        if (!timestamp) return '--';
+        const seconds = Math.max(0, Math.round((Date.now() - timestamp) / 1000));
+        if (seconds < 5) return 'vừa xong';
+        if (seconds < 60) return `${seconds} giây trước`;
+        const minutes = Math.round(seconds / 60);
+        if (minutes < 60) return `${minutes} phút trước`;
+        return formatTime(new Date(timestamp));
+      }
+    
+      function updateClock() {
+        const now = new Date();
+        const time = formatTime(now);
+        setText('clockValue', time);
+        if (state.sensors.updatedAt) {
+          setText('lastUpdatedValue', formatRelativeTime(state.sensors.updatedAt));
+        }
+        renderAlerts();
+      }
+    
+      function setInputValue(id, value) {
+        if (elements[id]) elements[id].value = value ?? '';
+      }
+    
+      function setChecked(id, checked) {
+        if (elements[id]) elements[id].checked = Boolean(checked);
+      }
+    
+      function setText(id, value) {
+        if (elements[id]) elements[id].textContent = value;
+      }
+    
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    })();
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///mnt/data/greensync_telegram/GreenSync/worker/tests/yolouno-frontend.test.mjs:24:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: missing A0 or soil B is reset instead of retaining stale values
+ok 53 - missing A0 or soil B is reset instead of retaining stale values
+  ---
+  duration_ms: 5.180187
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 48
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2303.787442

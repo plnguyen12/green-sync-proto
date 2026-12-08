@@ -1,0 +1,20 @@
+not ok 15 - GreenSync config normalizes HTTPS, session-only secret and topic map
+not ok 3 - worker/tests/weather-endpoints.test.mjs
+not ok 32 - site includes new CO2+lux indicators without spoofing soilTwo
+not ok 33 - canonical Cloudflare topics stay independent from old OhStem V1-V8 meanings
+not ok 34 - unsafe default old OhStem provider cannot send mismatched output channels
+# tests 35
+# pass 30
+# fail 5
+not ok 15 - GreenSync config normalizes HTTPS, session-only secret and topic map
+not ok 4 - tests/weather-endpoints.test.mjs
+not ok 41 - site includes new CO2+lux indicators without spoofing soilTwo
+not ok 42 - canonical Cloudflare topics stay independent from old OhStem V1-V8 meanings
+not ok 43 - unsafe default old OhStem provider cannot send mismatched output channels
+# tests 44
+# pass 39
+# fail 5
+/mnt/data/greensync_build/baseline-py.log:Ran 92 tests in 0.016s
+/mnt/data/greensync_build/baseline-py.log:FAILED (failures=1, errors=1, skipped=1)
+/mnt/data/greensync_build/old-py-test.log:Ran 92 tests in 0.016s
+/mnt/data/greensync_build/old-py-test.log:FAILED (failures=1, errors=1, skipped=1)

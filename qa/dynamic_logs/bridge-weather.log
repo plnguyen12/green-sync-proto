@@ -1,0 +1,166 @@
+TAP version 13
+# Subtest: health defaults safe, ready only when secrets+KV exist
+ok 1 - health defaults safe, ready only when secrets+KV exist
+  ---
+  duration_ms: 19.019853
+  type: 'test'
+  ...
+# Subtest: auth: wrong and missing tokens are rejected
+ok 2 - auth: wrong and missing tokens are rejected
+  ---
+  duration_ms: 1.22616
+  type: 'test'
+  ...
+# Subtest: telemetry accepted, served to app, and stale seq rejected
+ok 3 - telemetry accepted, served to app, and stale seq rejected
+  ---
+  duration_ms: 2.832163
+  type: 'test'
+  ...
+# Subtest: fail closed on illegal numeric readings and malformed telemetry
+ok 4 - fail closed on illegal numeric readings and malformed telemetry
+  ---
+  duration_ms: 1.261694
+  type: 'test'
+  ...
+# Subtest: deviceId is restricted and cross device access denied
+ok 5 - deviceId is restricted and cross device access denied
+  ---
+  duration_ms: 0.607246
+  type: 'test'
+  ...
+# Subtest: command validation rejects malformed channel, payload and injection
+ok 6 - command validation rejects malformed channel, payload and injection
+  ---
+  duration_ms: 0.409137
+  type: 'test'
+  ...
+# Subtest: commands queued and acknowledged, duplicate request id is idempotent
+ok 7 - commands queued and acknowledged, duplicate request id is idempotent
+  ---
+  duration_ms: 2.281682
+  type: 'test'
+  ...
+# Subtest: commands older than 12s are never delivered after loss of connection
+ok 8 - commands older than 12s are never delivered after loss of connection
+  ---
+  duration_ms: 0.484811
+  type: 'test'
+  ...
+# Subtest: request body limit and missing KV return errors
+ok 9 - request body limit and missing KV return errors
+  ---
+  duration_ms: 1.043144
+  type: 'test'
+  ...
+# Subtest: offline commands refused instead of queued for later activation
+ok 10 - offline commands refused instead of queued for later activation
+  ---
+  duration_ms: 1.172669
+  type: 'test'
+  ...
+# Subtest: simultaneous mode-switch command is delivered before actuator command
+ok 11 - simultaneous mode-switch command is delivered before actuator command
+  ---
+  duration_ms: 1.373843
+  type: 'test'
+  ...
+# Subtest: optional OhStem CO2 and lux telemetry is accepted, passed to site and can be null
+ok 12 - optional OhStem CO2 and lux telemetry is accepted, passed to site and can be null
+  ---
+  duration_ms: 2.008139
+  type: 'test'
+  ...
+# Subtest: reject unknown physical readings and CO2 error values without affecting base sensors
+ok 13 - reject unknown physical readings and CO2 error values without affecting base sensors
+  ---
+  duration_ms: 0.154222
+  type: 'test'
+  ...
+# Subtest: mode gate must precede actuator command even when issuedAt values differ
+ok 14 - mode gate must precede actuator command even when issuedAt values differ
+  ---
+  duration_ms: 0.314865
+  type: 'test'
+  ...
+# Subtest: builds Open-Meteo URL with stable Cà Mau coordinates and Vietnamese time
+ok 15 - builds Open-Meteo URL with stable Cà Mau coordinates and Vietnamese time
+  ---
+  duration_ms: 2.281962
+  type: 'test'
+  ...
+# Subtest: valid forecast returns real numeric values, never soil sensor data
+ok 16 - valid forecast returns real numeric values, never soil sensor data
+  ---
+  duration_ms: 1.985265
+  type: 'test'
+  ...
+# Subtest: detects rain, storm, heat, and strong wind without mutating input
+ok 17 - detects rain, storm, heat, and strong wind without mutating input
+  ---
+  duration_ms: 0.791884
+  type: 'test'
+  ...
+# Subtest: invalid hourly lengths, dates and coordinates rejected
+ok 18 - invalid hourly lengths, dates and coordinates rejected
+  ---
+  duration_ms: 0.409949
+  type: 'test'
+  ...
+# Subtest: out-of-range weather observations cannot be silently shown as valid
+ok 19 - out-of-range weather observations cannot be silently shown as valid
+  ---
+  duration_ms: 0.288916
+  type: 'test'
+  ...
+# Subtest: GET caches fresh forecast; avoids hitting Open-Meteo on each browser poll
+ok 20 - GET caches fresh forecast; avoids hitting Open-Meteo on each browser poll
+  ---
+  duration_ms: 0.913568
+  type: 'test'
+  ...
+# Subtest: Open-Meteo outage allows recent marked stale fallback, not fabricated fresh data
+ok 21 - Open-Meteo outage allows recent marked stale fallback, not fabricated fresh data
+  ---
+  duration_ms: 0.973449
+  type: 'test'
+  ...
+# Subtest: Cron deduplicates notifications to one per type per local day
+ok 22 - Cron deduplicates notifications to one per type per local day
+  ---
+  duration_ms: 1.701236
+  type: 'test'
+  ...
+# Subtest: Cron retries push when all attempted sends fail and does not claim success
+ok 23 - Cron retries push when all attempted sends fail and does not claim success
+  ---
+  duration_ms: 1.015442
+  type: 'test'
+  ...
+# Subtest: Cron never sends daily digest outside morning hours
+ok 24 - Cron never sends daily digest outside morning hours
+  ---
+  duration_ms: 0.656521
+  type: 'test'
+  ...
+# Subtest: No subscriptions or missing VAPID does not invent delivered pushes
+ok 25 - No subscriptions or missing VAPID does not invent delivered pushes
+  ---
+  duration_ms: 0.410339
+  type: 'test'
+  ...
+# Subtest: fixed UTC+7 local-date boundary is deterministic
+ok 26 - fixed UTC+7 local-date boundary is deterministic
+  ---
+  duration_ms: 0.207333
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 93.352446
