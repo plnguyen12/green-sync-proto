@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: dictionary + automatic translation, partial failure, secret never forwarded on redirects
+ok 1 - dictionary + automatic translation, partial failure, secret never forwarded on redirects
+  ---
+  duration_ms: 20.722667
+  type: 'test'
+  ...
+# Subtest: raw keys remain distinct even if displayed translations match; carry by exact label only for same URL
+ok 2 - raw keys remain distinct even if displayed translations match; carry by exact label only for same URL
+  ---
+  duration_ms: 0.758972
+  type: 'test'
+  ...
+# Subtest: old persisted configs migrate without losing recipient state, translation and manual override use optimistic versions
+ok 3 - old persisted configs migrate without losing recipient state, translation and manual override use optimistic versions
+  ---
+  duration_ms: 18.675128
+  type: 'test'
+  ...
+# Subtest: translation in flight cannot overwrite a newer model or manual label; no stale commit
+ok 4 - translation in flight cannot overwrite a newer model or manual label; no stale commit
+  ---
+  duration_ms: 3.121657
+  type: 'test'
+  ...
+# Subtest: all channel jobs use Vietnamese name but alert identity and confidence are unchanged
+ok 5 - all channel jobs use Vietnamese name but alert identity and confidence are unchanged
+  ---
+  duration_ms: 0.55843
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.153623

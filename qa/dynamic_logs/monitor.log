@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 10000 distributions, 2 to 100 exact labels, arbitrary order, Vietnamese and punctuation
+ok 1 - 10000 distributions, 2 to 100 exact labels, arbitrary order, Vietnamese and punctuation
+  ---
+  duration_ms: 1394.678347
+  type: 'test'
+  ...
+# Subtest: exact label, unknown, duplicate, incomplete, extra, invalid sums and preview rejected
+ok 2 - exact label, unknown, duplicate, incomplete, extra, invalid sums and preview rejected
+  ---
+  duration_ms: 1.067402
+  type: 'test'
+  ...
+# Subtest: default URL and strict URL allowlist, label limits, metadata type and size
+ok 3 - default URL and strict URL allowlist, label limits, metadata type and size
+  ---
+  duration_ms: 23.978864
+  type: 'test'
+  ...
+# Subtest: pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+ok 4 - pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+  ---
+  duration_ms: 9.179419
+  type: 'test'
+  ...
+# Subtest: 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+ok 5 - 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+  ---
+  duration_ms: 197.665149
+  type: 'test'
+  ...
+# Subtest: confirmed dynamic AI needs two spaced reports; old/UART results rejected, stale result hidden, exactly 90% not confirmed
+ok 6 - confirmed dynamic AI needs two spaced reports; old/UART results rejected, stale result hidden, exactly 90% not confirmed
+  ---
+  duration_ms: 4.271962
+  type: 'test'
+  ...
+# Subtest: model switching, 4->5->3 classes, same URL reload, preserves exact selected labels, rejects stale clients, failed update atomic, shared device state
+ok 7 - model switching, 4->5->3 classes, same URL reload, preserves exact selected labels, rejects stale clients, failed update atomic, shared device state
+  ---
+  duration_ms: 6.891014
+  type: 'test'
+  ...
+# Subtest: offline and recovery once, null readings are not fabricated recovery
+ok 8 - offline and recovery once, null readings are not fabricated recovery
+  ---
+  duration_ms: 1.310447
+  type: 'test'
+  ...
+# Subtest: email quota, test cooldown and disabled mail
+ok 9 - email quota, test cooldown and disabled mail
+  ---
+  duration_ms: 2.875636
+  type: 'test'
+  ...
+# Subtest: Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+ok 10 - Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+  ---
+  duration_ms: 0.964147
+  type: 'test'
+  ...
+# Subtest: sensor validity boundaries
+ok 11 - sensor validity boundaries
+  ---
+  duration_ms: 0.185468
+  type: 'test'
+  ...
+# Subtest: new arbitrary label only alerts after explicit opt-in; old config cannot send alerts
+ok 12 - new arbitrary label only alerts after explicit opt-in; old config cannot send alerts
+  ---
+  duration_ms: 2.888766
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1706.26712

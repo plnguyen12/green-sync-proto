@@ -20,7 +20,7 @@
       const title=document.createElement('strong');title.textContent=entry.title || 'Cảnh báo thời tiết';
       const body=document.createElement('p');body.textContent=entry.body||'';
       row.append(title,body);list.append(row);
-      if(entry.id && entry.level!=='info' && !lastSeenIds.has(entry.id)){
+      if(entry.id && !lastSeenIds.has(entry.id)){
         lastSeenIds.add(entry.id);
         window.dispatchEvent(new CustomEvent('agrinova:alert',{detail:{id:entry.id,title:entry.title,
           message:entry.body,level:entry.level||'warning',t:entry.t||Date.now()}}));

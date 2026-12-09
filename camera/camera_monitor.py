@@ -19,7 +19,7 @@ HOST = '127.0.0.1'
 ORIGIN = f'http://{HOST}:{PORT}'
 ALLOWED_NETS = tuple(ipaddress.IPv4Network(x) for x in ('10.0.0.0/8','172.16.0.0/12','192.168.0.0/16','169.254.0.0/16'))
 STATIC = {'/':'camera-station.html','/camera-station.html':'camera-station.html','/styles.css':'styles.css','/v2.css':'v2.css','/monitor.css':'monitor.css','/ai-vision.js':'ai-vision.js','/monitor-core.js':'monitor-core.js','/monitor.js':'monitor.js'}
-API = {'status':'GET','settings':'POST','vision':'POST','sensor':'POST','test':'POST','model':'POST','model-alerts':'POST'}
+API = {'status':'GET','settings':'POST','vision':'POST','sensor':'POST','test':'POST','model':'POST','model-alerts':'POST','model-translate':'POST','model-names':'POST'}
 MAX_BODY = 100000
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -118,7 +118,7 @@ class Handler(BaseHTTPRequestHandler):
     do_POST=process
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--worker',default='https://greensync.tranthanhliem-cmpp.workers.dev');parser.add_argument('--no-open',action='store_true');a=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--worker',default='https://greensync-stem.tranthanhliem-cmpp.workers.dev');parser.add_argument('--no-open',action='store_true');a=parser.parse_args()
     worker=validate_worker(a.worker)
     with ThreadingHTTPServer((HOST,PORT),Handler) as server:
         server.worker=worker

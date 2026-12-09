@@ -28,10 +28,10 @@ class MonitorIntegration(unittest.TestCase):
     def test_static_controls(self):
         html=(ROOT/'site/index.html').read_text()
         for id in ('lightToggle','pumpToggle','ricePumpToggle','fanToggle'):self.assertEqual(html.count('id="'+id+'"'),1)
-        self.assertNotIn('id="aiDemoPumpToggle"',html);self.assertNotIn('src="ai-demo.js"',html);self.assertEqual(html.count('id="aiClassList"'),1);self.assertNotIn('data-ai-class=',html);self.assertIn('id="modelUrl"',html)
+        self.assertNotIn('id="aiDemoPumpToggle"',html);self.assertNotIn('src="ai-demo.js"',html);self.assertEqual(html.count('id="aiVisionState"'),1);self.assertNotIn('id="aiClassList"',html);self.assertIn('id="aiTopTrack"',html);self.assertNotIn('data-ai-class=',html);self.assertIn('id="modelUrl"',html)
         self.assertIn('QaF13FUWm',html)
     def test_worker_target_validation(self):
-        self.assertEqual(station.validate_worker('https://greensync.tranthanhliem-cmpp.workers.dev/'),'https://greensync.tranthanhliem-cmpp.workers.dev')
+        self.assertEqual(station.validate_worker('https://greensync-stem.tranthanhliem-cmpp.workers.dev/'),'https://greensync-stem.tranthanhliem-cmpp.workers.dev')
         for raw in ('http://greensync.foo.workers.dev','https://worker.evil.com','https://greensync.foo.workers.dev/path','https://u:p@greensync.foo.workers.dev'):
             with self.assertRaises(ValueError):station.validate_worker(raw)
 if __name__=='__main__':unittest.main()

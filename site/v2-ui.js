@@ -1,7 +1,7 @@
 /* GreenSync V2.0 navigation, desktop tab alerts, and local inbox. */
 (() => {
   'use strict';
-  const VALID_PAGES = new Set(['overview', 'control', 'monitor', 'settings']);
+  const VALID_PAGES = new Set(['overview', 'control', 'monitor', 'history', 'settings']);
   const INBOX_KEY = 'agrinova.v2.notification-inbox.v1';
   const INBOX_LIMIT = 90;
   const DEFAULT_TITLE = 'GreenSync | Nhà kính xanh thông minh';
@@ -42,13 +42,14 @@
     });
     window.addEventListener('agrinova:alert', (event) => {
       const alert = event.detail || {};
-      if (!['warning','error','critical','danger'].includes(String(alert.level))) return;
+      if (!['info','warning','error','critical','danger'].includes(String(alert.level))) return;
       receive({
         id: String(alert.id || `local-${Date.now()}-${Math.random().toString(16).slice(2)}`),
         title: String(alert.title || 'Cảnh báo GreenSync'),
         body: String(alert.message || ''),
-        level: alert.level === 'warning' ? 'warning' : 'error',
+        level: alert.level === 'info' ? 'info' : alert.level === 'warning' ? 'warning' : 'error',
         t: alert.t || Date.now(),
+        action: alert.action === 'relay1' ? 'relay1' : null,
         read: false,
       });
     });
@@ -105,6 +106,7 @@
     });
     if (updateHash && location.hash !== `#${page}`) history.replaceState(null, '', `#${page}`);
     window.scrollTo({top:0,behavior:'instant'});
+    window.dispatchEvent(new CustomEvent('greensync:view-changed',{detail:{page}}));
     // Canvas is inside hidden views; redraw when it becomes measurable.
     if (page === 'monitor') requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }
@@ -159,7 +161,7 @@
         time.textContent=new Intl.DateTimeFormat('vi-VN',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date(item.t));
         copy.append(title,body,time);control.append(icon,copy);
         if(!item.read){const dot=document.createElement('span');dot.className='v2-unread-dot';control.append(dot);}
-        control.addEventListener('click',()=>{item.read=true;persistEntries();renderNotifications();});
+        control.addEventListener('click',()=>{item.read=true;persistEntries();renderNotifications();if(item.action==='relay1'){closeDrawer();const target=document.querySelector('.v2-view[data-view=\"control\"]');if(target){document.querySelectorAll('.v2-view[data-view]').forEach(view=>{view.hidden=view!==target;});window.location.hash='#control';window.dispatchEvent(new CustomEvent('greensync:view-changed',{detail:{page:'control'}}));requestAnimationFrame(()=>document.querySelector('[data-device=\"ricePump\"]')?.scrollIntoView({behavior:'smooth',block:'center'}));}}});
         list.append(control);
       }
     }

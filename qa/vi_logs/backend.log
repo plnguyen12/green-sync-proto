@@ -1,0 +1,286 @@
+TAP version 13
+# Subtest: health defaults safe, ready only when secrets+KV exist
+ok 1 - health defaults safe, ready only when secrets+KV exist
+  ---
+  duration_ms: 34.756831
+  type: 'test'
+  ...
+# Subtest: auth: wrong and missing tokens are rejected
+ok 2 - auth: wrong and missing tokens are rejected
+  ---
+  duration_ms: 1.709122
+  type: 'test'
+  ...
+# Subtest: telemetry accepted, served to app, and stale seq rejected
+ok 3 - telemetry accepted, served to app, and stale seq rejected
+  ---
+  duration_ms: 4.493143
+  type: 'test'
+  ...
+# Subtest: fail closed on illegal numeric readings and malformed telemetry
+ok 4 - fail closed on illegal numeric readings and malformed telemetry
+  ---
+  duration_ms: 1.796474
+  type: 'test'
+  ...
+# Subtest: deviceId is restricted and cross device access denied
+ok 5 - deviceId is restricted and cross device access denied
+  ---
+  duration_ms: 1.264453
+  type: 'test'
+  ...
+# Subtest: command validation rejects malformed channel, payload and injection
+ok 6 - command validation rejects malformed channel, payload and injection
+  ---
+  duration_ms: 1.244923
+  type: 'test'
+  ...
+# Subtest: commands queued and acknowledged, duplicate request id is idempotent
+ok 7 - commands queued and acknowledged, duplicate request id is idempotent
+  ---
+  duration_ms: 4.072129
+  type: 'test'
+  ...
+# Subtest: commands older than 12s are never delivered after loss of connection
+ok 8 - commands older than 12s are never delivered after loss of connection
+  ---
+  duration_ms: 0.731471
+  type: 'test'
+  ...
+# Subtest: request body limit and missing KV return errors
+ok 9 - request body limit and missing KV return errors
+  ---
+  duration_ms: 1.416792
+  type: 'test'
+  ...
+# Subtest: offline commands refused instead of queued for later activation
+ok 10 - offline commands refused instead of queued for later activation
+  ---
+  duration_ms: 1.755092
+  type: 'test'
+  ...
+# Subtest: simultaneous mode-switch command is delivered before actuator command
+ok 11 - simultaneous mode-switch command is delivered before actuator command
+  ---
+  duration_ms: 2.682838
+  type: 'test'
+  ...
+# Subtest: optional OhStem CO2 and lux telemetry is accepted, passed to site and can be null
+ok 12 - optional OhStem CO2 and lux telemetry is accepted, passed to site and can be null
+  ---
+  duration_ms: 1.078603
+  type: 'test'
+  ...
+# Subtest: reject unknown physical readings and CO2 error values without affecting base sensors
+ok 13 - reject unknown physical readings and CO2 error values without affecting base sensors
+  ---
+  duration_ms: 0.17936
+  type: 'test'
+  ...
+# Subtest: mode gate must precede actuator command even when issuedAt values differ
+ok 14 - mode gate must precede actuator command even when issuedAt values differ
+  ---
+  duration_ms: 0.376988
+  type: 'test'
+  ...
+# Subtest: 10000 distributions, 2 to 100 exact labels, arbitrary order, Vietnamese and punctuation
+ok 15 - 10000 distributions, 2 to 100 exact labels, arbitrary order, Vietnamese and punctuation
+  ---
+  duration_ms: 1784.47163
+  type: 'test'
+  ...
+# Subtest: exact label, unknown, duplicate, incomplete, extra, invalid sums and preview rejected
+ok 16 - exact label, unknown, duplicate, incomplete, extra, invalid sums and preview rejected
+  ---
+  duration_ms: 1.273186
+  type: 'test'
+  ...
+# Subtest: default URL and strict URL allowlist, label limits, metadata type and size
+ok 17 - default URL and strict URL allowlist, label limits, metadata type and size
+  ---
+  duration_ms: 24.294806
+  type: 'test'
+  ...
+# Subtest: pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+ok 18 - pairing auth, no access to internal routes, no recipient leaks, empty email removes only own record
+  ---
+  duration_ms: 9.630164
+  type: 'test'
+  ...
+# Subtest: 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+ok 19 - 1000 concurrent events on same durable object: one alert per condition, email dedup, stale replay ignored
+  ---
+  duration_ms: 231.794877
+  type: 'test'
+  ...
+# Subtest: confirmed dynamic AI needs two spaced reports; old/UART results rejected, stale result hidden, exactly 90% not confirmed
+ok 20 - confirmed dynamic AI needs two spaced reports; old/UART results rejected, stale result hidden, exactly 90% not confirmed
+  ---
+  duration_ms: 3.996676
+  type: 'test'
+  ...
+# Subtest: model switching, 4->5->3 classes, same URL reload, preserves exact selected labels, rejects stale clients, failed update atomic, shared device state
+ok 21 - model switching, 4->5->3 classes, same URL reload, preserves exact selected labels, rejects stale clients, failed update atomic, shared device state
+  ---
+  duration_ms: 7.061559
+  type: 'test'
+  ...
+# Subtest: offline and recovery once, null readings are not fabricated recovery
+ok 22 - offline and recovery once, null readings are not fabricated recovery
+  ---
+  duration_ms: 1.294378
+  type: 'test'
+  ...
+# Subtest: email quota, test cooldown and disabled mail
+ok 23 - email quota, test cooldown and disabled mail
+  ---
+  duration_ms: 3.075569
+  type: 'test'
+  ...
+# Subtest: Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+ok 24 - Google Mail URL allowlist and redirect never forwards secret to redirect; failed requests not labeled sent
+  ---
+  duration_ms: 0.935308
+  type: 'test'
+  ...
+# Subtest: sensor validity boundaries
+ok 25 - sensor validity boundaries
+  ---
+  duration_ms: 0.186731
+  type: 'test'
+  ...
+# Subtest: new arbitrary label only alerts after explicit opt-in; old config cannot send alerts
+ok 26 - new arbitrary label only alerts after explicit opt-in; old config cannot send alerts
+  ---
+  duration_ms: 2.947726
+  type: 'test'
+  ...
+# Subtest: disabled configuration, restricted routes, wrong pairing and webhook secret, no token or chat ID in public state
+ok 27 - disabled configuration, restricted routes, wrong pairing and webhook secret, no token or chat ID in public state
+  ---
+  duration_ms: 61.476146
+  type: 'test'
+  ...
+# Subtest: two clients, one-time links, concurrent webhook replay, no private data leak, correct chat, /stop unlinks all
+ok 28 - two clients, one-time links, concurrent webhook replay, no private data leak, correct chat, /stop unlinks all
+  ---
+  duration_ms: 544.496781
+  type: 'test'
+  ...
+# Subtest: expired/cancelled link, invalid private chat and commands, max link cap, pending cap, quota reset
+ok 29 - expired/cancelled link, invalid private chat and commands, max link cap, pending cap, quota reset
+  ---
+  duration_ms: 3.25232
+  type: 'test'
+  ...
+# Subtest: test messages only to linked client, independent of email/push, duplicate chat dedup, unsubscribe prevents delivery
+ok 30 - test messages only to linked client, independent of email/push, duplicate chat dedup, unsubscribe prevents delivery
+  ---
+  duration_ms: 9.588181
+  type: 'test'
+  ...
+# Subtest: weather, offline, recovery and dynamic AI alert reach Telegram; email test never sends Telegram
+ok 31 - weather, offline, recovery and dynamic AI alert reach Telegram; email test never sends Telegram
+  ---
+  duration_ms: 19.992791
+  type: 'test'
+  ...
+# Subtest: Telegram API errors are not successful and no redirects, arbitrary destinations, or token disclosure
+ok 32 - Telegram API errors are not successful and no redirects, arbitrary destinations, or token disclosure
+  ---
+  duration_ms: 0.796199
+  type: 'test'
+  ...
+# Subtest: toggle persists per chat, pause affects all linked browsers, no messages while paused, resume without relinking
+ok 33 - toggle persists per chat, pause affects all linked browsers, no messages while paused, resume without relinking
+  ---
+  duration_ms: 9.466118
+  type: 'test'
+  ...
+# Subtest: legacy subscriptions remain enabled; paused same-chat linking does not silently reactivate; invalid toggle changes nothing
+ok 34 - legacy subscriptions remain enabled; paused same-chat linking does not silently reactivate; invalid toggle changes nothing
+  ---
+  duration_ms: 4.367864
+  type: 'test'
+  ...
+# Subtest: builds Open-Meteo URL with stable Cà Mau coordinates and Vietnamese time
+ok 35 - builds Open-Meteo URL with stable Cà Mau coordinates and Vietnamese time
+  ---
+  duration_ms: 2.562417
+  type: 'test'
+  ...
+# Subtest: valid forecast returns real numeric values, never soil sensor data
+ok 36 - valid forecast returns real numeric values, never soil sensor data
+  ---
+  duration_ms: 1.655963
+  type: 'test'
+  ...
+# Subtest: detects rain, storm, heat, and strong wind without mutating input
+ok 37 - detects rain, storm, heat, and strong wind without mutating input
+  ---
+  duration_ms: 0.581835
+  type: 'test'
+  ...
+# Subtest: invalid hourly lengths, dates and coordinates rejected
+ok 38 - invalid hourly lengths, dates and coordinates rejected
+  ---
+  duration_ms: 0.448546
+  type: 'test'
+  ...
+# Subtest: out-of-range weather observations cannot be silently shown as valid
+ok 39 - out-of-range weather observations cannot be silently shown as valid
+  ---
+  duration_ms: 0.182515
+  type: 'test'
+  ...
+# Subtest: GET caches fresh forecast; avoids hitting Open-Meteo on each browser poll
+ok 40 - GET caches fresh forecast; avoids hitting Open-Meteo on each browser poll
+  ---
+  duration_ms: 0.827215
+  type: 'test'
+  ...
+# Subtest: Open-Meteo outage allows recent marked stale fallback, not fabricated fresh data
+ok 41 - Open-Meteo outage allows recent marked stale fallback, not fabricated fresh data
+  ---
+  duration_ms: 0.960105
+  type: 'test'
+  ...
+# Subtest: Cron deduplicates notifications to one per type per local day
+ok 42 - Cron deduplicates notifications to one per type per local day
+  ---
+  duration_ms: 1.939329
+  type: 'test'
+  ...
+# Subtest: Cron retries push when all attempted sends fail and does not claim success
+ok 43 - Cron retries push when all attempted sends fail and does not claim success
+  ---
+  duration_ms: 0.87029
+  type: 'test'
+  ...
+# Subtest: Cron never sends daily digest outside morning hours
+ok 44 - Cron never sends daily digest outside morning hours
+  ---
+  duration_ms: 0.924571
+  type: 'test'
+  ...
+# Subtest: No subscriptions or missing VAPID does not invent delivered pushes
+ok 45 - No subscriptions or missing VAPID does not invent delivered pushes
+  ---
+  duration_ms: 0.419351
+  type: 'test'
+  ...
+# Subtest: fixed UTC+7 local-date boundary is deterministic
+ok 46 - fixed UTC+7 local-date boundary is deterministic
+  ---
+  duration_ms: 0.101093
+  type: 'test'
+  ...
+1..46
+# tests 46
+# suites 0
+# pass 46
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2157.016055

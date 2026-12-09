@@ -1,11 +1,17 @@
 # GreenSync GS1 - YOLO UNO / OhStem MicroPython
 # EXACT ORIGINAL HARDWARE: soil A0; I2C DHT20, LCD1602, VEML6040, ACD1100, relay_4chs.
 # Relay 2 LIGHT, 4 FAN, 3 WATER PUMP, 1 MEDICINE PUMP (manual).
-# Fill settings locally. Use a NEW unique MQTT username, not the previous project.
+# MQTT username is fixed to greensync to match the GreenSync website.
 WIFI_SSID = 'NHAP_WIFI_SSID'
 WIFI_PASSWORD = 'NHAP_WIFI_PASSWORD'
 MQTT_USERNAME = 'greensync'
 MQTT_PASSWORD = ''
+# Direct background history upload. Reuse the existing Cloudflare DEVICE_TOKEN secret.
+HISTORY_HOST = 'greensync-stem.tranthanhliem-cmpp.workers.dev'
+DEVICE_ID = 'farm-01'
+DEVICE_TOKEN = 'NHAP_DEVICE_TOKEN'  # Paste the same value as Cloudflare Secret DEVICE_TOKEN locally.
+HISTORY_CA_FILE = 'history_ca.der'  # Export once with tools/export_worker_ca.ps1 and upload to YOLO UNO.
+HISTORY_INTERVAL_MS = 60000
 # Relative light index; NOT an absolute measurement of percent light.
 # Adjust using measured low/high lux in the greenhouse; raw lux is always sent.
 LUX_FULL_SCALE = 1000.0
@@ -31,6 +37,12 @@ import machine
 import time
 import os
 import json
+import network
+import ssl
+try:
+    import uasyncio as asyncio
+except ImportError:
+    import asyncio
 try:
     import ntptime
 except ImportError:
@@ -42,7 +54,8 @@ RELAY_MAP = {'light': 2, 'fan': 4, 'pump': 3, 'ricePump': 1}
 COMMANDS = {'V5':'light', 'V6':'pump', 'V7':'fan', 'V8':'mode',
             'V12':'lightOn', 'V13':'lightOff', 'V14':'soilDry',
             'V15':'pumpDuration', 'V16':'fanOn', 'V17':'fanOff',
-            'V18':'irrigation', 'V20':'clock', 'V21':'ricePump'}
+            'V18':'irrigation', 'V20':'clock', 'V21':'ricePump',
+            'V22':'doorSync', 'V23':'door'}
 SENSOR_TOPICS = [('soilOne','V1'), ('temperature','V2'), ('humidity','V3'),
                  ('lightLux','V4'), ('co2Ppm','V9'), ('light','V11')]
 DEFAULT_THRESHOLDS = {'lightOn': 3, 'lightOff': 5, 'soilDry': 40,
@@ -67,6 +80,14 @@ last_pump_end = None
 pump_deadline = None
 pump_source = None
 error_text = ''
+door_sync_fan = False
+door_open = False
+door_error = False
+sensor_errors = {}
+mqtt_online = False
+history_server_state = None
+history_seq = 0
+history_ssl_context = None
 hello_queue = []
 clock_ms = None
 clock_tick = time.ticks_ms()
@@ -93,6 +114,7 @@ soil_A0 = optional_device('A0', lambda: Pins(A0_PIN))
 i2c_bus = optional_device('I2C', lambda: machine.SoftI2C(scl=SCL_PIN, sda=SDA_PIN))
 dht20 = optional_device('DHT20', DHT20)
 lcd1602 = optional_device('LCD1602', LCD1602)
+servo_D12 = optional_device('D12 servo', lambda: Pins(D12_PIN))
 co2_sensor = optional_device('ACD1100', lambda: ACD1100(i2c_bus=i2c_bus)) if i2c_bus is not None else None
 
 
@@ -154,7 +176,8 @@ def save_settings():
     try:
         with open(PATH+'.tmp', 'w') as f:
             json.dump({'thresholds':thresholds, 'irrigation':irrigation,
-                       'manual_mode':manual_mode, 'last_slots':last_slots}, f)
+                       'manual_mode':manual_mode, 'last_slots':last_slots,
+                       'door_sync_fan':door_sync_fan}, f)
         try: os.remove(PATH+'.bak')
         except OSError: pass
         try: os.rename(PATH, PATH+'.bak')
@@ -167,7 +190,7 @@ def save_settings():
 
 
 def load_settings():
-    global irrigation, manual_mode, last_slots
+    global irrigation, manual_mode, last_slots, door_sync_fan
     for file in (PATH, PATH+'.bak'):
         try:
             with open(file, 'r') as f: data = json.load(f)
@@ -180,9 +203,39 @@ def load_settings():
                 irrigation = data['irrigation']
                 manual_mode = data.get('manual_mode') is not False
             last_slots = [x for x in data.get('last_slots',[]) if isinstance(x,str)][-32:]
+            door_sync_fan = data.get('door_sync_fan') is True
             return
         except Exception as exc:
             print('LOAD', file, exc)
+
+
+def set_door(opened, force=False):
+    global door_open, door_error, error_text
+    opened=bool(opened)
+    if servo_D12 is None:
+        if not door_error: print('SERVO D12 unavailable')
+        door_error=True
+        error_text='Servo D12 error'
+        return False
+    if not force and door_open==opened and not door_error: return True
+    try:
+        servo_D12.servo_write(90 if opened else 0)
+        door_open=opened
+        door_error=False
+        return True
+    except Exception as exc:
+        door_error=True
+        error_text='Servo D12 error'
+        print('SERVO D12:',exc)
+        return False
+
+
+def sync_door_with_fan():
+    # Do not move the door if the temperature sensor is stale or failed.
+    if not door_sync_fan or outputs.get('fan') is None: return
+    fresh=last_sample is not None and time.ticks_diff(time.ticks_ms(),last_sample)<=12000
+    if not fresh or sensors.get('temperature') is None: return
+    set_door(outputs['fan'] is True)
 
 
 def set_output(name, on, force=False):
@@ -193,6 +246,7 @@ def set_output(name, on, force=False):
         result = relay.set_relay(RELAY_MAP[name], 1 if on else 0)
         if result is False: raise OSError('Relay rejected write')
         outputs[name] = on
+        if name=='fan': sync_door_with_fan()
         return True
     except Exception as exc:
         outputs[name] = None
@@ -280,6 +334,7 @@ def apply_automatic():
     elif light <= thresholds['lightOn']: set_output('light',True)
     if temp is None or temp <= thresholds['fanOff']: set_output('fan',False)
     elif temp >= thresholds['fanOn']: set_output('fan',True)
+    sync_door_with_fan()
     local = local_parts()
     # Schedule requires a valid clock. Moisture mode can work every day offline
     # if all 7 days selected; a restricted day selection needs a clock as well.
@@ -314,7 +369,7 @@ def as_text(value):
 
 
 def apply_command(channel, payload):
-    global manual_mode, irrigation, error_text, thresholds
+    global manual_mode, irrigation, error_text, thresholds, door_sync_fan
     key = COMMANDS.get(channel)
     error_text = ''
     if key in RELAY_MAP:
@@ -363,6 +418,24 @@ def apply_command(channel, payload):
             if not save_settings():
                 irrigation = previous
                 error_text = 'Irrigation save failed'
+    elif key == 'doorSync':
+        if payload not in ('0','1'): error_text='Invalid door sync'; return
+        previous=door_sync_fan
+        door_sync_fan=payload=='1'
+        if not save_settings():
+            door_sync_fan=previous
+            error_text='Door sync save failed'
+            return
+        if door_sync_fan: sync_door_with_fan()
+    elif key == 'door':
+        if payload not in ('0','90'): error_text='Invalid door angle'; return
+        previous=door_sync_fan
+        door_sync_fan=False
+        if not save_settings():
+            door_sync_fan=previous
+            error_text='Door manual save failed'
+            return
+        if not set_door(payload=='90',True): error_text='Servo D12 error'
     elif key == 'clock':
         if not set_clock(payload): error_text = 'Invalid UTC time'
 
@@ -389,22 +462,30 @@ async def on_mqtt_message(topic, msg):
 
 
 async def task_sensors():
-    global last_sample
+    global last_sample, sensor_errors
     while not shutdown:
-        result = {k:None for k,_ in SENSOR_TOPICS}
+        result = {key:None for key,_ in SENSOR_TOPICS}
         try: result['soilOne'] = number(soil_A0.read_analog_percent(),0,100)
         except Exception as exc: print('A0',exc)
-        try:
-            result['temperature'] = number(await dht20.atemperature(),-20,80)
-            result['humidity'] = number(await dht20.ahumidity(),0,100)
-        except Exception as exc: print('DHT20',exc)
+        sensor_errors['soilOne']=result['soilOne'] is None
+        try: result['temperature'] = number(await dht20.atemperature(),-20,80)
+        except Exception as exc: print('DHT20 temperature',exc)
+        try: result['humidity'] = number(await dht20.ahumidity(),0,100)
+        except Exception as exc: print('DHT20 humidity',exc)
+        sensor_errors['temperature']=result['temperature'] is None
+        sensor_errors['humidity']=result['humidity'] is None
         try:
             result['lightLux'] = number(veml6040_sensor.get_lux(),0,1000000)
             if result['lightLux'] is not None:
                 result['light'] = round(clamp(result['lightLux']/LUX_FULL_SCALE*100,0,100),1)
         except Exception as exc: print('VEML6040',exc)
-        try: result['co2Ppm'] = number(co2_sensor.get_co2_concentration(),0,100000)
-        except Exception as exc: print('ACD1100',exc)
+        sensor_errors['light']=result['light'] is None
+        if co2_sensor is not None:
+            try: result['co2Ppm'] = number(co2_sensor.get_co2_concentration(),200,100000)
+            except Exception as exc: print('ACD1100',exc)
+            sensor_errors['co2Ppm']=result['co2Ppm'] is None
+        else:
+            sensor_errors['co2Ppm']=False
         sensors.update(result)
         last_sample = time.ticks_ms()
         await asleep_ms(5000)
@@ -431,21 +512,45 @@ def fmt(value, unit):
     return '--' if value is None else '%s%s' % (round(value,1),unit)
 
 
+def wifi_connected():
+    try: return network.WLAN(network.STA_IF).isconnected()
+    except Exception: return False
+
+
+def lcd_errors():
+    errors=[]
+    if not wifi_connected(): errors.append(('WIFI ERROR','Kiem tra WiFi'))
+    elif not mqtt_online: errors.append(('MQTT ERROR','Mat ket noi broker'))
+    if history_server_state=='setup': errors.append(('SERVER SETUP','Thieu token/CA'))
+    elif history_server_state=='clock': errors.append(('TIME WAIT','Cho dong bo NTP'))
+    elif history_server_state is False: errors.append(('SERVER ERROR','Khong gui History'))
+    for key,label in [('temperature','DHT20 TEMP'),('humidity','DHT20 HUM'),('soilOne','SOIL A0'),('light','LIGHT SENSOR'),('co2Ppm','CO2 ACD1100')]:
+        if sensor_errors.get(key): errors.append(('SENSOR ERROR',label))
+    if door_error: errors.append(('SERVO ERROR','Kiem tra D12'))
+    if error_text: errors.append(('DEVICE ERROR',error_text[:16]))
+    return errors
+
+
 async def task_lcd():
-    page = 0
+    page=0
     while not shutdown:
         try:
-            if page == 0: a,b='DO AM DAT:',fmt(sensors['soilOne'],'%')
-            elif page == 1: a,b='NHIET DO:',fmt(sensors['temperature'],'C')
-            elif page == 2: a,b='DO AM KK:',fmt(sensors['humidity'],'%')
-            elif page == 3: a,b='DO SANG:',fmt(sensors['lightLux'],' lux')+' '+fmt(sensors['light'],'%')
-            else: a,b='NONG DO CO2:',fmt(sensors['co2Ppm'],' ppm')
+            errors=lcd_errors()
+            if errors:
+                item=errors[(time.ticks_ms()//2500)%len(errors)]
+                a,b=item
+            else:
+                if page==0: a,b='DO AM DAT:',fmt(sensors['soilOne'],'%')
+                elif page==1: a,b='NHIET DO:',fmt(sensors['temperature'],'C')
+                elif page==2: a,b='DO AM KK:',fmt(sensors['humidity'],'%')
+                elif page==3: a,b='DO SANG:',fmt(sensors['lightLux'],' lux')+' '+fmt(sensors['light'],'%')
+                else: a,b='NONG DO CO2:',fmt(sensors['co2Ppm'],' ppm')
+                page=(page+1)%5
             lcd1602.clear()
             lcd1602.show(a[:16],0,0)
             lcd1602.show(b[:16],1,0)
         except Exception as exc: print('LCD',exc)
-        page = (page+1)%5
-        await asleep_ms(5000)
+        await asleep_ms(2500)
 
 
 # Optional, read-only UART observer; never calls any output.
@@ -527,13 +632,15 @@ def snapshot():
             'manual_mode':manual_mode,'clock_ready':clock_ms is not None,
             'outputs':outputs,'thresholds':thresholds,
             'sensors':sensors if fresh else {k:None for k,_ in SENSOR_TOPICS},
+            'door_open':door_open,'door_sync_fan':door_sync_fan,'door_error':door_error,
+            'wifi_online':wifi_connected(),'mqtt_online':mqtt_online,'history_server_ok':history_server_state is True,
             'light_full_scale_lux':LUX_FULL_SCALE,'error':error_text,'camera':camera_snapshot()}
 
 
 async def task_network():
-    global client
+    global client, mqtt_online
     if WIFI_SSID.startswith('NHAP_') or MQTT_USERNAME.startswith('NHAP_'):
-        print('Fill WIFI_SSID, WIFI_PASSWORD, MQTT_USERNAME locally before connection')
+        print('Fill WIFI_SSID and WIFI_PASSWORD locally before connection')
         return
     cfg = config.copy()
     cfg['topics'] = list(cfg.get('topics',[]))
@@ -546,6 +653,7 @@ async def task_network():
         try:
             client = MQTTClient(cfg)
             await client.connect()
+            mqtt_online=True
             neopix.show(0,hex_to_rgb('#00ff00'))
             index = 0
             # Clock can be supplied by the browser; NTP is optional. Avoid
@@ -579,12 +687,123 @@ async def task_network():
                 index = (index+1)%len(SENSOR_TOPICS)
                 await asleep_ms(1500)
         except Exception as exc:
+            mqtt_online=False
             print('MQTT network',exc)
             try: client.close()
             except Exception: pass
             try: neopix.show(0,hex_to_rgb('#ff0000'))
             except Exception: pass
             await asleep_ms(3000)
+        finally:
+            mqtt_online=False
+
+
+def history_context():
+    if not HISTORY_HOST or DEVICE_TOKEN.startswith('NHAP_') or not DEVICE_TOKEN:
+        raise ValueError('DEVICE_TOKEN is not configured')
+    ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.verify_mode=ssl.CERT_REQUIRED
+    try: ctx.check_hostname=True
+    except Exception: pass
+    with open(HISTORY_CA_FILE,'rb') as f: ca=f.read()
+    if not ca: raise ValueError('CA certificate is empty')
+    ctx.load_verify_locations(cadata=ca)
+    return ctx
+
+
+async def wait_for_ms(awaitable,ms):
+    if hasattr(asyncio,'wait_for_ms'):
+        return await asyncio.wait_for_ms(awaitable,ms)
+    if hasattr(asyncio,'wait_for'):
+        return await asyncio.wait_for(awaitable,ms/1000)
+    return await awaitable
+
+
+async def post_history(payload,ctx):
+    reader,writer=await asyncio.open_connection(HISTORY_HOST,443,ssl=ctx)
+    try:
+        body=json.dumps(payload).encode('utf-8')
+        request=('POST /api/bridge/device/telemetry HTTP/1.1\r\nHost: {}\r\n'
+                 'Authorization: Bearer {}\r\nContent-Type: application/json\r\n'
+                 'Accept: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n').format(
+                    HISTORY_HOST,DEVICE_TOKEN,len(body)).encode('utf-8')+body
+        writer.write(request)
+        await writer.drain()
+        status=await reader.readline()
+        parts=status.split()
+        if len(parts)<2: raise OSError('Invalid HTTP response')
+        code=int(parts[1])
+        headers={}
+        for _ in range(40):
+            line=await reader.readline()
+            if not line or line in (b'\r\n',b'\n'): break
+            if b':' in line:
+                k,v=line.split(b':',1);headers[k.strip().lower()]=v.strip().lower()
+        if code!=200: raise OSError('Worker HTTP {}'.format(code))
+        data=b''
+        if b'content-length' in headers:
+            size=int(headers[b'content-length'])
+            if size<0 or size>6000: raise ValueError('History response too large')
+            data=await reader.readexactly(size)
+        elif b'chunked' in headers.get(b'transfer-encoding',b''):
+            for _ in range(32):
+                line=await reader.readline()
+                size=int(line.split(b';',1)[0].strip(),16)
+                if size==0: break
+                data+=await reader.readexactly(size)
+                await reader.readexactly(2)
+        else:
+            data=await reader.read(6000)
+        result=json.loads(data.decode('utf-8'))
+        if result.get('ok') is not True: raise OSError('Worker rejected telemetry')
+        if result.get('history',{}).get('error'): raise OSError('History storage failed')
+        return result
+    finally:
+        try: writer.close()
+        except Exception: pass
+        try: await writer.wait_closed()
+        except Exception: pass
+
+
+async def task_history():
+    global history_server_state,history_ssl_context,history_seq
+    try:
+        history_ssl_context=history_context()
+        history_server_state=None
+        print('History HTTPS ready:',HISTORY_HOST)
+    except Exception as exc:
+        history_server_state='setup'
+        print('History setup:',exc)
+        return
+    last_send=None
+    while not shutdown:
+        tick=time.ticks_ms()
+        fresh=last_sample is not None and time.ticks_diff(tick,last_sample)<=12000
+        pumps_idle=outputs['pump'] is False and outputs['ricePump'] is False and pump_deadline is None and rice_pump_deadline is None
+        if clock_ms is None:
+            history_server_state='clock'
+        else:
+            if history_server_state=='clock': history_server_state=None
+        if clock_ms is not None and wifi_connected() and fresh and pumps_idle and (last_send is None or time.ticks_diff(tick,last_send)>=HISTORY_INTERVAL_MS):
+            history_seq+=1
+            payload={'deviceId':DEVICE_ID,'bootId':BOOT,'seq':history_seq,
+                'sensors':{'temperature':sensors['temperature'],'humidity':sensors['humidity'],
+                    'soilOne':sensors['soilOne'],'soilTwo':None,'light':sensors['light'],
+                    'lightLux':sensors['lightLux'],'co2Ppm':sensors['co2Ppm']},
+                'outputs':{'light':outputs['light'] is True,'pump':outputs['pump'] is True,'fan':outputs['fan'] is True},
+                'manualMode':bool(manual_mode),'hardwareVerified':False,
+                'wiringProfile':'OhStem YOLO UNO GS1 original wiring',
+                'thresholds':{'fanOn':thresholds['fanOn'],'soilDry':thresholds['soilDry'],'lightOn':thresholds['lightOn']}}
+            try:
+                result=await wait_for_ms(post_history(payload,history_ssl_context),12000)
+                history_server_state=True
+                last_send=time.ticks_ms()
+                print('History sync OK',history_seq)
+            except Exception as exc:
+                history_server_state=False
+                last_send=time.ticks_ms()
+                print('History HTTPS:',exc)
+        await asleep_ms(1000)
 
 
 def deinit():
@@ -594,6 +813,7 @@ def deinit():
     stop_rice_pump(True)
     set_output('light',False,True)
     set_output('fan',False,True)
+    set_door(False,True)
     try: client.close()
     except Exception: pass
 
@@ -607,6 +827,7 @@ async def main():
     set_output('light',False,True)
     set_output('fan',False,True)
     load_settings()
+    set_door(False,True)
     # An unconfigured unit cannot start automatic loads even with saved data.
     if WIFI_SSID.startswith('NHAP_') or MQTT_USERNAME.startswith('NHAP_'):
         global manual_mode
@@ -618,6 +839,7 @@ async def main():
     create_task(task_sensors())
     create_task(task_lcd())
     create_task(task_network())
+    create_task(task_history())
     while not shutdown: await asleep_ms(100)
 
 run_loop(main())
