@@ -1,0 +1,12 @@
+name = "greensync-history"
+main = "src/index.mjs"
+compatibility_date = "2026-01-01"
+[vars]
+ALLOWED_ORIGINS = "https://greensync.tranthanhliem-cmpp.workers.dev,https://plnguyen12.github.io"
+[[d1_databases]]
+binding = "HISTORY"
+database_name = "greensync-history"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "migrations"
+[triggers]
+crons = ["17 0 * * *"]
