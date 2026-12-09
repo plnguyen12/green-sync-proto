@@ -50,7 +50,7 @@ test('GET /api/weather degrades with 503 when no KV or upstream available',async
   assert.match((await r.json()).error,/tạm thời/);
  });
 });
-test('scheduled() persists forecast, triggers registered Web Push once and no device outputs',async()=>{
+test('scheduled() persists forecast without sending routine weather Web Push or device outputs',async()=>{
  const e=env();
  e.SUBSCRIPTIONS.map.set('sub:test',JSON.stringify({endpoint:'https://fcm.googleapis.com/fcm/send/test',keys:{p256dh:'abc',auth:'abc'}}));
  let pushCount=0;
@@ -60,10 +60,10 @@ test('scheduled() persists forecast, triggers registered Web Push once and no de
   throw Error('unexpected outbound request '+addr);
  },async()=>{
    const ctx={waitUntil:(job)=>job.catch(()=>{})};
-   await worker.scheduled({cron:'*/15 * * * *'},e,ctx);
+   await worker.scheduled({cron:'*/1 * * * *'},e,ctx);
    assert.ok(await e.DEVICE_STATE.get('gs:weather:forecast:v1','json'));
-   await worker.scheduled({cron:'*/15 * * * *'},e,ctx);
+   await worker.scheduled({cron:'*/1 * * * *'},e,ctx);
  });
- assert.ok(pushCount>=1 && pushCount<=2,'one daily notice or rain alert, no repeat');
+ assert.equal(pushCount,0,'routine weather stays in the website inbox only');
  assert.equal([...e.DEVICE_STATE.map.keys()].some(x=>x.startsWith('gs:cmd:')),false);
 });

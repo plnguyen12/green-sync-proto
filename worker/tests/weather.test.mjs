@@ -84,25 +84,16 @@ test('Open-Meteo outage allows recent marked stale fallback, not fabricated fres
  assert.match(stale.notice,/dữ liệu cũ/);
  await assert.rejects(getWeather(e,{now:fixed+2*3600000,fetcher:error}));
 });
-test('Cron deduplicates notifications to one per type per local day',async()=>{
- const e=env(), raw=makeRaw();
- raw.hourly.precipitation_probability[0]=82;raw.hourly.precipitation[0]=5;
- const {fetcher}=fixtureFetch(raw);const pushed=[];
- const push=async (n)=>{pushed.push(n);return {registered:1,sent:1,expired:0,failed:0};};
- const first=await refreshWeatherScheduled(e,{now:fixed,fetcher,push});
- const second=await refreshWeatherScheduled(e,{now:fixed+5*60000,fetcher,push});
- assert.equal(first.pushSent,2); // rain and 7AM daily bulletin
- assert.equal(second.pushSent,0);
- assert.equal(pushed.length,2);
- assert.ok(pushed.every(n=>n.id.includes(localDateKey(fixed))));
+test('Cron refreshes forecast for website only and never sends routine weather by email or push',async()=>{
+ const e=env(),raw=makeRaw();raw.hourly.precipitation_probability[0]=82;raw.hourly.precipitation[0]=5;
+ const {fetcher}=fixtureFetch(raw);let pushCalls=0,emailCalls=0;
+ const first=await refreshWeatherScheduled(e,{now:fixed,fetcher,push:async()=>{pushCalls++;return {sent:1};},email:async()=>{emailCalls++;}});
+ const second=await refreshWeatherScheduled(e,{now:fixed+5*60000,fetcher,push:async()=>{pushCalls++;return {sent:1};},email:async()=>{emailCalls++;}});
+ assert.equal(first.updated,true);assert.equal(first.webOnly,true);assert.equal(second.cached,true);assert.equal(pushCalls,0);assert.equal(emailCalls,0);
 });
-test('Cron retries push when all attempted sends fail and does not claim success',async()=>{
- const e=env(),raw=makeRaw();const {fetcher}=fixtureFetch(raw);
- let attempted=0;
- const push=async()=>{attempted++;return attempted===1?{registered:1,sent:0,failed:1}:{registered:1,sent:1,failed:0};};
- const r1=await refreshWeatherScheduled(e,{now:fixed,fetcher,push});
- const r2=await refreshWeatherScheduled(e,{now:fixed+60000,fetcher,push});
- assert.equal(r1.pushSent,0);assert.equal(r2.pushSent,1);assert.equal(attempted,2);
+test('Cron weather cache refreshes only after its cache interval',async()=>{
+ const e=env(),{fetcher}=fixtureFetch();const first=await refreshWeatherScheduled(e,{now:fixed,fetcher});const second=await refreshWeatherScheduled(e,{now:fixed+16*60000,fetcher});
+ assert.equal(first.updated,true);assert.equal(second.updated,true);assert.equal(second.webOnly,true);
 });
 test('Cron never sends daily digest outside morning hours',async()=>{
  const e=env(),{fetcher}=fixtureFetch();const seen=[];
@@ -112,11 +103,10 @@ test('Cron never sends daily digest outside morning hours',async()=>{
  await refreshWeatherScheduled(e,{now,fetcher:src.fetcher,push:async n=>{seen.push(n);return {registered:1,sent:1};}});
  assert.equal(seen.length,0);
 });
-test('No subscriptions or missing VAPID does not invent delivered pushes',async()=>{
- const e=env();e.VAPID_PRIVATE_KEY='';const {fetcher}=fixtureFetch();
- let attempted=0;
+test('weather cron does not attempt Web Push even if subscriptions exist',async()=>{
+ const e=env();e.VAPID_PRIVATE_KEY='';const {fetcher}=fixtureFetch();let attempted=0;
  const result=await refreshWeatherScheduled(e,{now:fixed,fetcher,push:async()=>{attempted++;return {registered:1,sent:1};}});
- assert.equal(result.pushSent,0);assert.equal(result.pushDeferred,1);assert.equal(attempted,0);
+ assert.equal(result.webOnly,true);assert.equal(attempted,0);
 });
 test('fixed UTC+7 local-date boundary is deterministic',()=>{
  const before=Date.parse('2026-11-19T16:59:59Z'),after=before+1000;

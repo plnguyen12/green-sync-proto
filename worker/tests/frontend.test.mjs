@@ -14,7 +14,7 @@ test('GreenSync config normalizes HTTPS, session-only secret and topic map',()=>
   const c=Config.normalize({provider:'greensync',configured:true,url:'https://example.workers.dev',
     username:'farm-01',password:'DO_NOT_PERSIST',features:{heartbeat:true,sync:true,irrigation:true}});
   assert.equal(c.password,'');
-  assert.equal(Config.baseTopic(c),'greensync/farm-01/feeds');
+  assert.equal(c.provider,'ohstem');assert.equal(c.username,'greensync');assert.equal(Config.baseTopic(c),'greensync/feeds');
   assert.deepEqual(Config.validate(c),{});
   assert.ok(source.includes('sessionToken'));
 });

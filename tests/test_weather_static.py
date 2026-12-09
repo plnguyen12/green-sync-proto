@@ -26,15 +26,15 @@ class GreenSyncWeatherStaticTests(unittest.TestCase):
    self.assertTrue((SITE/name).is_file())
  def test_user_provided_site_url_and_no_public_secrets(self):
   js=(SITE/'push-config.js').read_text()
-  self.assertIn('https://greensync.tranthanhliem-cmpp.workers.dev',js)
+  self.assertIn('https://greensync-stem.tranthanhliem-cmpp.workers.dev',js)
   self.assertNotIn('APP_ACCESS_TOKEN =',js)
  def test_deploy_configuration_hosts_assets_and_cron(self):
   w=json.loads((ROOT/'worker/wrangler.greensync.jsonc').read_text())
-  self.assertEqual(w['name'],'greensync')
+  self.assertEqual(w['name'],'greensync-stem')
   self.assertEqual(w['vars']['ALLOW_REAL_OUTPUTS'],'false')
   self.assertEqual(w['assets']['directory'],'../site')
   self.assertIn('*/15 * * * *',w['triggers']['crons'])
-  self.assertEqual(w['vars']['SITE_ORIGIN'],'https://greensync.tranthanhliem-cmpp.workers.dev')
+  self.assertEqual(w['vars']['SITE_ORIGIN'],'https://greensync-stem.tranthanhliem-cmpp.workers.dev')
  def test_firmware_preserved_byte_for_byte_from_previous_release(self):
   archived=Path('/mnt/data/GreenSync_V3_1_Http_Audit_Full_Source.zip')
   if not archived.exists():self.skipTest('previous archive unavailable on clean checkout')
